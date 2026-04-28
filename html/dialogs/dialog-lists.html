@@ -1,0 +1,82 @@
+<!-- NPC列表悬浮窗 (npcListWin) -->
+<div class="dropPanel xwide" id="npcListWin" style="position:fixed;top:80px;left:50px;transform:none;display:none;z-index:2000;max-height:80vh;border-radius:16px;min-width:480px;">
+  <div id="npcListHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;">
+    <div class="chip" style="margin:0;">👤 NPC列表 <span class="mono" id="npcListCount">0人</span></div>
+    <button id="btnNpcListClose" style="padding:4px 10px;" data-nodrag>关闭</button>
+  </div>
+  <div id="npcListContent" style="max-height:500px;overflow-y:auto;">
+    <div class="tiny" style="color:#8b7355;padding:20px;text-align:center;">暂无NPC数据，请先生成NPC</div>
+  </div>
+</div>
+
+<!-- 任务链列表悬浮窗 (questChainListWin) -->
+<div class="dropPanel xwide" id="questChainListWin" style="position:fixed;top:80px;right:50px;left:auto;transform:none;display:none;z-index:2000;max-height:80vh;border-radius:16px;min-width:520px;">
+  <div id="questChainListHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;">
+    <div class="chip" style="margin:0;">⚔️ 任务链列表 <span class="mono" id="questChainListCount">0条</span></div>
+    <button id="btnQuestChainListClose" style="padding:4px 10px;" data-nodrag>关闭</button>
+  </div>
+  <div id="questChainListContent" style="max-height:500px;overflow-y:auto;">
+    <div class="tiny" style="color:#8b7355;padding:20px;text-align:center;">暂无任务链数据，请先生成任务链</div>
+  </div>
+</div>
+
+<!-- 任务线编辑弹窗 (questEditWin) -->
+<div class="dropPanel xwide" id="questEditWin" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;z-index:2000;max-height:85vh;overflow-y:auto;border-radius:16px;min-width:560px;">
+  <div id="questEditHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;">
+    <div class="chip" style="margin:0;">📝 任务线编辑器</div>
+    <div style="display:flex;gap:8px;">
+      <button id="btnQuestEditSave" class="primary" style="padding:6px 14px;">保存更改</button>
+      <button id="btnQuestEditClose" style="padding:6px 10px;">关闭</button>
+    </div>
+  </div>
+  
+  <!-- 战役标题 -->
+  <div class="section" style="padding-bottom:10px;">
+    <label style="margin-top:0;">战役标题</label>
+    <input id="questEditTitle" type="text" placeholder="战役标题"/>
+  </div>
+  
+  <!-- 主线任务编辑 -->
+  <div class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="chip" style="background:rgba(45,138,45,0.15);border-color:#2d8a2d;color:#2d8a2d;">▶ 主线任务</div>
+      <button id="btnAddMainStage" style="padding:4px 10px;font-size:12px;">+ 添加阶段</button>
+    </div>
+    <label>主线名称</label>
+    <input id="questEditMainName" type="text" placeholder="主线任务名称"/>
+    <label>主线描述</label>
+    <textarea id="questEditMainDesc" placeholder="主线任务整体描述" style="min-height:60px;"></textarea>
+    <label>主线阶段</label>
+    <div id="questEditMainStages" style="max-height:240px;overflow-y:auto;"></div>
+  </div>
+  
+  <!-- 支线任务编辑 -->
+  <div class="section" style="border-bottom:none;padding-bottom:0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="chip" style="background:rgba(251,191,36,0.15);border-color:#fbbf24;color:#a16207;">◇ 支线任务</div>
+      <button id="btnAddSideQuest" style="padding:4px 10px;font-size:12px;">+ 添加支线</button>
+    </div>
+    <div id="questEditSideQuests" style="max-height:300px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- 站位图弹窗 (encWin) -->
+<div class="dropPanel xwide" id="encWin" style="position:fixed;top:80px;left:20px;transform:none;display:none;z-index:2000;border-radius:16px;">
+  <div id="encWinHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;">
+    <div class="chip" style="margin:0;">站位图 <span class="mono" id="encMeta">0 tokens</span></div>
+    <button id="btnEncClose" style="padding:4px 10px;" data-nodrag>关闭</button>
+  </div>
+  <div class="rowInline" style="margin-bottom:10px;">
+    <button id="btnEncLoadBg">加载背景图</button>
+    <button id="btnEncClearBg" class="warn">清除背景</button>
+    <button id="btnEncAddToken" class="primary">添加图标</button>
+    <button id="btnEncClearTokens" class="bad">清空图标</button>
+  </div>
+  <div class="tiny" style="margin-bottom:8px;">拖拽移动图标；滚轮缩放选中图标；双击删除。</div>
+  <div id="encCanvasWrap" style="width:420px;height:320px;">
+    <img id="encBg" alt="bg" style="display:none;"/>
+    <div id="encOverlay"></div>
+  </div>
+  <input id="fileBg" type="file" accept="image/*" class="hidden"/>
+  <input id="fileToken" type="file" accept="image/*" class="hidden"/>
+</div>

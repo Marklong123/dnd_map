@@ -1,0 +1,104 @@
+<!-- System Prompt弹窗 (promptWin) -->
+<div class="dropPanel xwide" id="promptWin" style="position:fixed;top:80px;right:40px;display:none;z-index:2000;max-height:80vh;border-radius:16px;">
+  <div id="promptWinHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;padding:4px 0;">
+    <div class="chip" style="margin:0;">📝 System Prompt 管理</div>
+    <button id="btnPromptClose" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="tiny" style="margin-bottom:8px;">这里是system role的内容，会与每次请求一起发送。</div>
+  <label>System Prompt</label>
+  <textarea id="sysPrompt" style="min-height:200px;"></textarea>
+  <div class="btnbar">
+    <button id="btnPromptSave" class="primary">保存</button>
+    <button id="btnPromptReset">恢复默认</button>
+  </div>
+</div>
+
+<!-- 小地图Prompt弹窗 (bmPromptWin) -->
+<div class="dropPanel xwide" id="bmPromptWin" style="position:fixed;top:100px;right:60px;display:none;z-index:2000;max-height:80vh;border-radius:16px;">
+  <div id="bmPromptWinHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;padding:4px 0;">
+    <div class="chip" style="margin:0;">🗺️ 小地图 Prompt 管理</div>
+    <button id="btnBmPromptClose" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="tiny" style="margin-bottom:8px;">格式Schema已内置。此处填写尺寸限制、风格要求等。</div>
+  <label>BattleMap Constraints</label>
+  <textarea id="bmPrompt" style="min-height:200px;"></textarea>
+  <div class="btnbar">
+    <button id="btnBmPromptSave" class="primary">保存</button>
+    <button id="btnBmPromptReset">恢复默认</button>
+  </div>
+</div>
+
+<!-- 情报Prompt弹窗 (intelPromptWin) -->
+<div class="dropPanel xwide" id="intelPromptWin" style="position:fixed;top:120px;right:80px;display:none;z-index:2000;max-height:80vh;border-radius:16px;">
+  <div id="intelPromptWinHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;padding:4px 0;">
+    <div class="chip" style="margin:0;">🔍 情报 Prompt 管理</div>
+    <button id="btnIntelPromptClose" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="tiny" style="margin-bottom:8px;">用于AI生成节点情报描述。支持变量：{name}节点名、{type}类型、{summary}表面信息、{secrets}秘密、{style}风格、{campaign}战役背景</div>
+  <label>情报生成 Prompt</label>
+  <textarea id="intelPrompt" style="min-height:200px;"></textarea>
+  <div class="btnbar">
+    <button id="btnIntelPromptSave" class="primary">保存</button>
+    <button id="btnIntelPromptReset">恢复默认</button>
+  </div>
+</div>
+
+<!-- 规则系统Prompt弹窗 (rulePromptWin) -->
+<div class="dropPanel xwide" id="rulePromptWin" style="position:fixed;top:80px;left:50%;transform:translateX(-50%);display:none;z-index:2000;max-height:85vh;border-radius:16px;width:700px;">
+  <div id="rulePromptWinHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;padding:4px 0;">
+    <div class="chip" style="margin:0;">📚 规则系统 Prompt 管理</div>
+    <button id="btnRulePromptClose" style="padding:4px 10px;">✕</button>
+  </div>
+  <div class="hint-box" style="margin-bottom:10px;">
+    <span class="hint-icon">💡</span>
+    <span>为每个规则系统定制AI生成时的术语规范，避免不同系统术语混淆（如COC生成D&D的"法术位"）</span>
+  </div>
+  
+  <!-- 规则系统选择 -->
+  <div style="margin-bottom:12px;">
+    <label>选择规则系统</label>
+    <select id="rulePromptSystem" style="width:100%;">
+      <option value="dnd5e">D&D 5e</option>
+      <option value="coc7">CoC 7版（克苏鲁的呼唤）</option>
+      <option value="coc6">CoC 6版</option>
+      <option value="pf2e">Pathfinder 2e</option>
+      <option value="custom">自定义/通用</option>
+    </select>
+  </div>
+  
+  <!-- 编辑区域 -->
+  <div style="display:flex;gap:12px;">
+    <!-- 左侧：任务设计指南 -->
+    <div style="flex:1;">
+      <label>任务设计指南</label>
+      <textarea id="rulePromptQuestGuide" style="min-height:200px;font-size:12px;" placeholder="定义任务结构、阶段设计、奖励导向、典型目标..."></textarea>
+    </div>
+    <!-- 右侧：术语规范 -->
+    <div style="flex:1;">
+      <label>术语规范 <span class="tiny" style="color:#e74c3c;">（极其重要）</span></label>
+      <textarea id="rulePromptTerms" style="min-height:200px;font-size:12px;" placeholder="定义必须使用的术语和禁止使用的术语..."></textarea>
+    </div>
+  </div>
+  
+  <!-- NPC设计指南 -->
+  <div style="margin-top:12px;">
+    <label>NPC设计指南</label>
+    <textarea id="rulePromptNPCGuide" style="min-height:100px;font-size:12px;" placeholder="定义NPC种族、职业、属性格式..."></textarea>
+  </div>
+  
+  <!-- 奖励指南 -->
+  <div style="margin-top:12px;">
+    <label>奖励指南</label>
+    <textarea id="rulePromptRewardGuide" style="min-height:100px;font-size:12px;" placeholder="定义奖励类型、格式、禁止的奖励..."></textarea>
+  </div>
+  
+  <div class="btnbar" style="margin-top:12px;">
+    <button id="btnRulePromptSave" class="primary">💾 保存当前规则</button>
+    <button id="btnRulePromptReset">↻ 恢复默认</button>
+    <button id="btnRulePromptExport">📤 导出全部</button>
+    <button id="btnRulePromptImport">📥 导入</button>
+    <input id="fileRulePrompt" type="file" accept="application/json" class="hidden"/>
+  </div>
+  
+  <div id="rulePromptStatus" class="tiny mono" style="margin-top:8px;padding:8px;background:rgba(0,0,0,0.05);border-radius:6px;display:none;"></div>
+</div>

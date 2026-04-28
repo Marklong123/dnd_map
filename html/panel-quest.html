@@ -1,0 +1,182 @@
+<!-- 战役内容面板 (panelQuest) -->
+<div class="dropPanel wide" id="panelQuest" style="position:absolute;top:52px;left:8px;z-index:1000;">
+  <div class="panel-title-bar">
+    <div class="panel-title">
+      <span class="title-icon">📜</span>
+      <span>战役内容</span>
+    </div>
+  </div>
+  
+  <!-- 快捷操作 -->
+  <div class="quick-actions" style="margin-bottom:12px;">
+    <button id="btnViewQuestChainsQuick" class="quick-action-btn" title="任务链">
+      <span class="action-icon">⚔️</span>
+      <span class="action-label">任务</span>
+    </button>
+    <button id="btnViewNPCsQuick" class="quick-action-btn" title="NPC列表">
+      <span class="action-icon">👤</span>
+      <span class="action-label">NPC</span>
+    </button>
+    <button id="btnGenIntelPanel" class="quick-action-btn" title="生成情报">
+      <span class="action-icon">📋</span>
+      <span class="action-label">情报</span>
+    </button>
+  </div>
+  
+  <!-- 任务链管理 -->
+  <details class="detailsBox" open>
+    <summary>
+      <span class="summary-icon">⚔️</span>
+      <span class="summary-text">任务链</span>
+      <span class="summary-badge" id="questChainCountBadge">0</span>
+    </summary>
+    <div class="details-content">
+      <div class="btnbar" style="margin-top:0;">
+        <button id="btnGenQuestChainsPanelDetail" class="good"><span class="btn-icon">✨</span> 生成</button>
+        <button id="btnViewQuestChains" disabled><span class="btn-icon">👁️</span> 列表</button>
+      </div>
+    </div>
+  </details>
+  
+  <!-- NPC管理 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">👤</span>
+      <span class="summary-text">NPC角色</span>
+      <span class="summary-badge" id="npcCountBadge">0</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box" style="margin-top:0;margin-bottom:8px;">
+        <span class="hint-icon">💡</span>
+        <span>为任务和地点生成相关 NPC 角色</span>
+      </div>
+      
+      <!-- NPC 生成选项 -->
+      <div style="margin-bottom:10px;padding:8px;background:rgba(45,90,61,0.05);border:1px solid rgba(45,90,61,0.2);border-radius:6px;">
+        <div class="row" style="margin-bottom:6px;">
+          <div>
+            <label style="margin:0 0 4px 0;font-size:11px;">额外NPC数量</label>
+            <input id="extraNPCCount" type="number" min="0" max="20" value="3" style="width:100%;padding:6px 8px;"/>
+          </div>
+          <div>
+            <label style="margin:0 0 4px 0;font-size:11px;">NPC类型偏好</label>
+            <select id="npcTypePreference" style="width:100%;padding:6px 8px;">
+              <option value="balanced" selected>均衡分布</option>
+              <option value="merchants">商人/工匠</option>
+              <option value="authorities">权威人物</option>
+              <option value="commoners">普通居民</option>
+              <option value="adventurers">冒险者</option>
+              <option value="mysterious">神秘人物</option>
+            </select>
+          </div>
+        </div>
+        <div class="tiny" style="color:var(--ink-muted);margin-top:4px;">
+          额外NPC：任务无关的背景角色，如商店老板、酒馆常客等
+        </div>
+      </div>
+      
+      <div class="btnbar" style="margin-top:0;">
+        <button id="btnGenNPCsPanelDetail" class="good"><span class="btn-icon">✨</span> 生成全部</button>
+        <button id="btnGenExtraNPCs" class="primary"><span class="btn-icon">👥</span> 仅额外NPC</button>
+        <button id="btnViewNPCs" disabled><span class="btn-icon">👁️</span> 列表</button>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 情报生成 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">📋</span>
+      <span class="summary-text">节点情报</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box">
+        <span class="hint-icon">💡</span>
+        <span>为地点生成沉浸式情报描述</span>
+      </div>
+      <div class="btnbar" style="margin-top:0;">
+        <button id="btnGenIntelPanelDetail" class="primary"><span class="btn-icon">✨</span> 当前节点</button>
+        <button id="btnGenAllIntelPanel"><span class="btn-icon">🔄</span> 全部</button>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 战斗地图生成 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">🗺️</span>
+      <span class="summary-text">战斗地图</span>
+      <span class="summary-badge" id="battleMapCountBadge">0</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box">
+        <span class="hint-icon">💡</span>
+        <span>为节点生成可交互的战斗小地图</span>
+      </div>
+      <div class="btnbar" style="margin-top:0;">
+        <button id="btnGenBattleMapPanel" class="primary"><span class="btn-icon">✨</span> 当前节点</button>
+        <button id="btnGenAllBattleMaps" class="good"><span class="btn-icon">🔄</span> 全部节点</button>
+      </div>
+      <div class="hint-box" style="margin-top:8px;padding:6px 8px;font-size:10px;">
+        <span class="hint-icon">⚡</span>
+        <span>在AI面板启用"战斗地图并发"可加速批量生成</span>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 奖励设置 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">🎁</span>
+      <span class="summary-text">奖励配置</span>
+    </summary>
+    <div class="details-content">
+      <!-- 规则系统提示 -->
+      <div class="hint-box" style="margin-top:0;margin-bottom:10px;">
+        <span class="hint-icon">📚</span>
+        <span>奖励将根据选择的规则系统自动调整</span>
+      </div>
+      
+      <div class="row">
+        <div>
+          <label>奖励倍率</label>
+          <select id="rewardMultiplier">
+            <option value="0.5">×0.5 贫瘠</option>
+            <option value="0.75">×0.75 低魔</option>
+            <option value="1" selected>×1 标准</option>
+            <option value="1.5">×1.5 丰富</option>
+            <option value="2">×2 高魔</option>
+          </select>
+        </div>
+        <div>
+          <label>特殊物品频率</label>
+          <select id="magicItemFrequency">
+            <option value="none">无</option>
+            <option value="rare">稀有</option>
+            <option value="uncommon" selected>不常见</option>
+            <option value="common">常见</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- 规则系统专属奖励类型 -->
+      <div id="rewardTypeSection" style="margin-top:10px;">
+        <label>奖励类型</label>
+        <div id="rewardTypeOptions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+      
+      <div style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(0,0,0,0.1);">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input id="includeNonMaterialRewards" type="checkbox" checked/>
+          <span>包含非物质奖励（声望、人情等）</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-top:6px;">
+          <input id="includeRuleSpecificRewards" type="checkbox" checked/>
+          <span>使用规则专属奖励</span>
+        </label>
+      </div>
+    </div>
+  </details>
+</div>

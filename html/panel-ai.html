@@ -1,0 +1,273 @@
+<!-- AI助手面板 (panelAI) -->
+<div class="dropPanel wide" id="panelAI" style="position:absolute;top:52px;left:8px;z-index:1000;">
+  <div class="panel-title-bar">
+    <div class="panel-title">
+      <span class="title-icon">🤖</span>
+      <span>AI助手</span>
+    </div>
+    <div class="status-badge" id="aiStatusBadgePanel">
+      <span class="dot" id="aiDot"></span>
+      <span id="aiStateText">空闲</span>
+    </div>
+  </div>
+  
+  <!-- 快速状态 -->
+  <div class="card" style="margin-bottom:12px;padding:10px 12px;">
+    <div class="kv" style="font-size:12px;">
+      <div>接口</div><div class="mono" id="aiEndpoint" style="font-size:10px;overflow:hidden;text-overflow:ellipsis;">—</div>
+      <div>模型</div><div class="mono" id="aiModelView">—</div>
+      <div>延迟</div><div class="mono" id="aiRtt">—</div>
+    </div>
+  </div>
+  
+  <!-- 主API配置 -->
+  <details class="detailsBox" open>
+    <summary>
+      <span class="summary-icon">🔧</span>
+      <span class="summary-text">连接配置</span>
+      <span class="summary-badge">必填</span>
+    </summary>
+    <div class="details-content">
+      <label>接口地址</label>
+      <input id="baseUrl" type="text" placeholder="http://localhost:11434/v1"/>
+      <div class="row">
+        <div>
+          <label>API密钥</label>
+          <input id="apiKey" type="password" placeholder="留空=本地"/>
+        </div>
+        <div>
+          <label>模型</label>
+          <div style="display:flex;gap:4px;">
+            <input id="model" type="text" placeholder="gpt-4o-mini" style="flex:1;"/>
+            <button id="btnFetchModels" class="sm">📋</button>
+            <select id="modelSelect" style="width:auto;min-width:50px;display:none;">
+              <option value="">...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row3">
+        <div><label>温度</label><input id="temp" type="text" value="0.2"/></div>
+        <div><label>Token</label><input id="maxTokens" type="text" value="12000"/></div>
+        <div><label>超时</label><input id="timeoutSec" type="text" value="600"/></div>
+      </div>
+      <div class="btnbar">
+        <button class="primary" id="btnTest"><span class="btn-icon">🔌</span> 测试</button>
+        <button id="btnResetAI"><span class="btn-icon">↻</span> 重置</button>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 高级设置 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">🔗</span>
+      <span class="summary-text">备用API</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box">
+        <span class="hint-icon">💡</span>
+        <span>用于节点/情报生成，留空则复用主API</span>
+      </div>
+      <label>接口</label>
+      <input id="baseUrlNode" type="text" placeholder="留空=主API"/>
+      <div class="row">
+        <div>
+          <label>密钥</label>
+          <input id="apiKeyNode" type="password" placeholder="留空"/>
+        </div>
+        <div>
+          <label>模型</label>
+          <div style="display:flex;gap:4px;">
+            <input id="modelNode" type="text" placeholder="" style="flex:1;"/>
+            <button id="btnFetchModelsNode" class="sm">📋</button>
+            <select id="modelSelectNode" style="width:auto;min-width:50px;display:none;">
+              <option value="">...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row3">
+        <div><label>温度</label><input id="tempNode" type="text" placeholder="0.7"/></div>
+        <div><label>Token</label><input id="maxTokensNode" type="text" placeholder="1200"/></div>
+        <div><label>超时</label><input id="timeoutSecNode" type="text" placeholder="60"/></div>
+      </div>
+      <button class="primary" id="testNodeAI" style="margin-top:8px;width:100%;"><span class="btn-icon">🔌</span> 测试备用API</button>
+    </div>
+  </details>
+  
+  <!-- 性能调优 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">⚡</span>
+      <span class="summary-text">性能设置</span>
+    </summary>
+    <div class="details-content">
+      <div class="row">
+        <div>
+          <label>主API RPM</label>
+          <input id="rpmMain" type="number" min="1" max="1000" value="60"/>
+        </div>
+        <div>
+          <label>备用RPM</label>
+          <input id="rpmNode" type="number" min="1" max="1000" value="30"/>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>并发数</label>
+          <select id="concurrencyLimit">
+            <option value="1">1（顺序）</option>
+            <option value="2">2</option>
+            <option value="3" selected>3 ⭐</option>
+            <option value="5">5</option>
+            <option value="8">8（高性能）</option>
+          </select>
+        </div>
+        <div>
+          <label>批量大小</label>
+          <select id="batchSize">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4 ⭐</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>端点</label>
+          <select id="concurrencyApiEndpoint">
+            <option value="node" selected>备用API</option>
+            <option value="main">主API</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:flex;align-items:center;gap:6px;margin-top:20px;">
+            <input id="concurrencyRespectRpm" type="checkbox" checked/>
+            <span>限速</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- 并发功能选择 -->
+      <div style="margin-top:12px;padding:10px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);border-radius:8px;">
+        <div style="font-weight:600;color:#3b82f6;margin-bottom:8px;font-size:12px;">🚀 启用并发的功能</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+            <input id="concurrencyEnableNPC" type="checkbox" checked/>
+            <span>👥 NPC生成</span>
+            <span style="font-size:10px;color:#8b7355;">（批量生成多节点NPC）</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+            <input id="concurrencyEnableIntel" type="checkbox" checked/>
+            <span>📋 情报生成</span>
+            <span style="font-size:10px;color:#8b7355;">（批量生成节点情报）</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;">
+            <input id="concurrencyEnableBattleMap" type="checkbox"/>
+            <span>🗺️ 战斗地图</span>
+            <span style="font-size:10px;color:#8b7355;">（批量生成小地图）</span>
+          </label>
+        </div>
+        <div class="hint-box" style="margin-top:8px;padding:6px 8px;font-size:10px;">
+          <span class="hint-icon">💡</span>
+          <span>勾选的功能将使用并发加速，未勾选则顺序执行</span>
+        </div>
+      </div>
+    </div>
+  </details>
+  
+  <!-- AI预设管理 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">💾</span>
+      <span class="summary-text">预设管理</span>
+      <span class="summary-badge" id="aiPresetCount">0</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box">
+        <span class="hint-icon">💡</span>
+        <span>保存和加载AI配置预设</span>
+      </div>
+      
+      <!-- 自动保存开关 -->
+      <div style="margin-top:8px;padding:10px;background:rgba(45,138,45,0.08);border:1px solid rgba(45,138,45,0.2);border-radius:8px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+          <input id="aiAutoSaveEnabled" type="checkbox" checked/>
+          <span style="font-weight:600;color:#2d8a2d;">🔄 自动记住配置</span>
+        </label>
+        <div style="font-size:10px;color:#666;margin-top:4px;margin-left:24px;">
+          开启后，下次打开时自动加载上次使用的AI配置
+        </div>
+      </div>
+      
+      <!-- 保存当前配置 -->
+      <div style="margin-top:10px;">
+        <label>预设名称</label>
+        <div style="display:flex;gap:6px;">
+          <input id="aiPresetName" type="text" placeholder="我的AI配置" style="flex:1;"/>
+          <button id="btnSaveAIPreset" class="good" style="padding:6px 12px;">保存</button>
+        </div>
+      </div>
+      
+      <!-- 预设列表 -->
+      <div style="margin-top:10px;">
+        <label>已保存的预设</label>
+        <select id="aiPresetSelect" style="width:100%;">
+          <option value="">选择预设...</option>
+        </select>
+      </div>
+      
+      <div class="btnbar" style="margin-top:8px;">
+        <button id="btnLoadAIPreset"><span class="btn-icon">📂</span> 加载</button>
+        <button id="btnDeleteAIPreset" class="bad"><span class="btn-icon">🗑️</span> 删除</button>
+      </div>
+      
+      <!-- 当前预设信息 -->
+      <div id="aiPresetInfo" class="tiny mono" style="margin-top:8px;padding:8px;background:rgba(0,0,0,0.05);border-radius:6px;display:none;">
+        预设信息将在这里显示
+      </div>
+    </div>
+  </details>
+  
+  <!-- 统计与日志 -->
+  <details class="detailsBox" id="aiRequestDetails">
+    <summary>
+      <span class="summary-icon">📊</span>
+      <span class="summary-text">统计</span>
+      <span class="summary-badge" id="aiRequestCount">0次</span>
+    </summary>
+    <div class="details-content">
+      <div class="kv" style="font-size:11px;">
+        <div>输入</div><div class="mono" id="aiPromptTokens">—</div>
+        <div>输出</div><div class="mono" id="aiCompletionTokens">—</div>
+        <div>总计</div><div class="mono" id="aiTotalTokens">—</div>
+      </div>
+      <div id="aiProgress" style="margin-top:8px;">
+        <div style="background:#e8d4bc;border-radius:4px;height:10px;overflow:hidden;border:1px solid #b8956c;">
+          <div id="aiProgressBar" style="background:linear-gradient(90deg,#60a5fa,#34d399);height:100%;width:0%;transition:width 0.3s;"></div>
+        </div>
+        <span class="mono tiny" id="aiProgressText">0%</span>
+      </div>
+      <div class="row" style="font-size:11px;margin-top:6px;">
+        <div>请求: <span class="mono" id="aiRequestTime">—</span></div>
+        <div>完成: <span class="mono" id="aiCompleteTime">—</span></div>
+      </div>
+      <div id="aiRequestHistory" style="max-height:60px;overflow-y:auto;background:rgba(0,0,0,0.06);border-radius:6px;padding:6px;font-size:10px;font-family:var(--mono);margin-top:8px;">
+        <div style="color:#8b7355;text-align:center;">无记录</div>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 错误日志 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">⚠️</span>
+      <span class="summary-text">错误</span>
+    </summary>
+    <div class="details-content">
+      <div class="mono" id="aiErr" style="font-size:11px;color:#721c24;background:rgba(220,53,69,0.1);padding:8px;border-radius:6px;max-height:60px;overflow-y:auto;">暂无</div>
+    </div>
+  </details>
+</div>

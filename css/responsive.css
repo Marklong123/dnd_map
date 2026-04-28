@@ -1,0 +1,64 @@
+/* ============================================= */
+/* === 响应式设计 === */
+/* ============================================= */
+
+@media (max-width: 1100px){
+  .topbar-search input{ width: 100px; }
+  .topbar-toggle span:not(.toggle-icon){ display: none; }
+  .tabBtn .tab-label{ display: none; }
+  .tabBtn{ min-width: 44px; padding: 8px; }
+}
+
+@media (max-width: 800px){
+  .topBar{
+    height: auto;
+    min-height: 44px;
+    flex-wrap: wrap;
+    padding: 4px;
+  }
+  .tab-group{
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .topbar-right{
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--divider);
+    padding-top: 6px;
+    margin-top: 4px;
+  }
+  .topbar-search{ display: none; }
+  #mapMeta{ display: none; }
+  .dropPanel{
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 70vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-width: 100%;
+    min-width: 100%;
+  }
+  .mode-selector{ flex-direction: column; }
+  .row, .row3{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px){
+  .quick-actions{ justify-content: center; }
+  .quick-action-btn{ min-width: 60px; padding: 8px 10px; }
+  .btnbar{ flex-direction: column; }
+  .btnbar button{ width: 100%; }
+  #nodeMini, #diceFloat, #bmFloat, #encWin{
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0;
+    left: 0 !important;
+    right: 0;
+    transform: none !important;
+    max-width: 100%;
+    width: 100%;
+    max-height: 80vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+}

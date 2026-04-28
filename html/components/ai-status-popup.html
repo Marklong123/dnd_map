@@ -1,0 +1,71 @@
+<!-- AI状态弹窗 - 点击顶栏AI状态徽章时显示 -->
+<div class="ai-status-popup" id="aiStatusPopup">
+  <div class="ai-status-popup-header">
+    <div class="ai-status-popup-title">
+      <span class="popup-title-icon">🤖</span>
+      <span>AI状态</span>
+    </div>
+    <div class="ai-status-popup-indicator" id="aiPopupIndicator">
+      <span class="ai-popup-dot" id="aiPopupDot"></span>
+      <span id="aiPopupStateText">空闲</span>
+    </div>
+    <button class="ai-status-popup-close" id="btnAiPopupClose">×</button>
+  </div>
+  
+  <div class="ai-status-popup-body">
+    <!-- 快速状态 -->
+    <div class="ai-popup-kv">
+      <div class="ai-popup-kv-row">
+        <span class="ai-popup-kv-label">接口</span>
+        <span class="ai-popup-kv-value mono" id="aiPopupEndpoint">—</span>
+      </div>
+      <div class="ai-popup-kv-row">
+        <span class="ai-popup-kv-label">模型</span>
+        <span class="ai-popup-kv-value mono" id="aiPopupModel">—</span>
+      </div>
+      <div class="ai-popup-kv-row">
+        <span class="ai-popup-kv-label">延迟</span>
+        <span class="ai-popup-kv-value mono" id="aiPopupRtt">—</span>
+      </div>
+    </div>
+    
+    <!-- 进度条 -->
+    <div class="ai-popup-progress" id="aiPopupProgressWrap">
+      <div class="ai-popup-progress-bar-wrap">
+        <div class="ai-popup-progress-bar" id="aiPopupProgressBar"></div>
+      </div>
+      <span class="ai-popup-progress-text mono" id="aiPopupProgressText">0%</span>
+    </div>
+    
+    <!-- Token统计 -->
+    <div class="ai-popup-tokens">
+      <div class="ai-popup-token-item">
+        <span class="ai-popup-token-label">输入</span>
+        <span class="ai-popup-token-value mono" id="aiPopupInputTokens">—</span>
+      </div>
+      <div class="ai-popup-token-item">
+        <span class="ai-popup-token-label">输出</span>
+        <span class="ai-popup-token-value mono" id="aiPopupOutputTokens">—</span>
+      </div>
+      <div class="ai-popup-token-item">
+        <span class="ai-popup-token-label">总计</span>
+        <span class="ai-popup-token-value mono" id="aiPopupTotalTokens">—</span>
+      </div>
+    </div>
+    
+    <!-- 请求次数 -->
+    <div class="ai-popup-stats">
+      <span class="ai-popup-stats-label">请求次数</span>
+      <span class="ai-popup-stats-value mono" id="aiPopupRequestCount">0次</span>
+    </div>
+  </div>
+  
+  <div class="ai-status-popup-footer">
+    <button class="ai-popup-btn" id="btnAiPopupTest">
+      <span class="btn-icon">🔌</span> 测试连接
+    </button>
+    <button class="ai-popup-btn secondary" id="btnAiPopupConfig">
+      <span class="btn-icon">⚙️</span> 配置
+    </button>
+  </div>
+</div>

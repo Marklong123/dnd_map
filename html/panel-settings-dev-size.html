@@ -1,0 +1,166 @@
+<!-- 节点图标大小设置 -->
+<details class="detailsBox" style="margin-bottom:8px;">
+  <summary style="font-size:10px;">
+    <span class="summary-icon">📐</span>
+    <span class="summary-text">节点图标大小</span>
+  </summary>
+  <div class="details-content" style="padding:8px;">
+    <!-- 聚落类 -->
+    <div style="margin-bottom:8px;">
+      <div style="font-size:10px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">🏠 聚落类</div>
+      <div class="row" style="gap:6px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">城市 <span class="mono nodeSizeVal" data-type="city">1.15x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="city" min="50" max="200" value="115" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">城镇 <span class="mono nodeSizeVal" data-type="town">1.08x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="town" min="50" max="200" value="108" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">村庄 <span class="mono nodeSizeVal" data-type="village">0.90x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="village" min="50" max="200" value="90" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">港口 <span class="mono nodeSizeVal" data-type="port">1.05x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="port" min="50" max="200" value="105" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">营地 <span class="mono nodeSizeVal" data-type="camp">0.85x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="camp" min="50" max="200" value="85" style="width:100%;"/>
+        </div>
+        <div style="flex:1;"></div>
+      </div>
+    </div>
+    
+    <!-- 自然类 -->
+    <div style="margin-bottom:8px;">
+      <div style="font-size:10px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">🌲 自然类</div>
+      <div class="row" style="gap:6px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">森林 <span class="mono nodeSizeVal" data-type="forest">1.10x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="forest" min="50" max="200" value="110" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">山脉 <span class="mono nodeSizeVal" data-type="mountain">1.10x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="mountain" min="50" max="200" value="110" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">沼泽 <span class="mono nodeSizeVal" data-type="swamp">1.08x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="swamp" min="50" max="200" value="108" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">沙漠 <span class="mono nodeSizeVal" data-type="desert">1.10x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="desert" min="50" max="200" value="110" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">湖泊 <span class="mono nodeSizeVal" data-type="lake">1.00x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="lake" min="50" max="200" value="100" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">海洋 <span class="mono nodeSizeVal" data-type="ocean">1.10x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="ocean" min="50" max="200" value="110" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">平原 <span class="mono nodeSizeVal" data-type="plains">1.00x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="plains" min="50" max="200" value="100" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">荒野 <span class="mono nodeSizeVal" data-type="wilderness">1.10x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="wilderness" min="50" max="200" value="110" style="width:100%;"/>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 建筑类 -->
+    <div style="margin-bottom:8px;">
+      <div style="font-size:10px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">🏰 建筑类</div>
+      <div class="row" style="gap:6px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">城堡 <span class="mono nodeSizeVal" data-type="castle">1.15x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="castle" min="50" max="200" value="115" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">神殿 <span class="mono nodeSizeVal" data-type="temple">1.05x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="temple" min="50" max="200" value="105" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">塔楼 <span class="mono nodeSizeVal" data-type="tower">1.00x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="tower" min="50" max="200" value="100" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">废墟 <span class="mono nodeSizeVal" data-type="ruins">0.90x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="ruins" min="50" max="200" value="90" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">地下城 <span class="mono nodeSizeVal" data-type="dungeon">0.75x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="dungeon" min="50" max="200" value="75" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">矿洞 <span class="mono nodeSizeVal" data-type="mine">0.85x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="mine" min="50" max="200" value="85" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">墓地 <span class="mono nodeSizeVal" data-type="cemetery">0.85x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="cemetery" min="50" max="200" value="85" style="width:100%;"/>
+        </div>
+        <div style="flex:1;"></div>
+      </div>
+    </div>
+    
+    <!-- 特殊类 -->
+    <div style="margin-bottom:8px;">
+      <div style="font-size:10px;font-weight:600;color:var(--ink-muted);margin-bottom:4px;">✨ 特殊类</div>
+      <div class="row" style="gap:6px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">酒馆 <span class="mono nodeSizeVal" data-type="tavern">0.85x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="tavern" min="50" max="200" value="85" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">商铺 <span class="mono nodeSizeVal" data-type="shop">0.75x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="shop" min="50" max="200" value="75" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">传送门 <span class="mono nodeSizeVal" data-type="portal">0.85x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="portal" min="50" max="200" value="85" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">兴趣点 <span class="mono nodeSizeVal" data-type="poi">0.75x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="poi" min="50" max="200" value="75" style="width:100%;"/>
+        </div>
+      </div>
+      <div class="row" style="gap:6px;margin-top:2px;">
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">驿站 <span class="mono nodeSizeVal" data-type="waystation">0.75x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="waystation" min="50" max="200" value="75" style="width:100%;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:9px;margin:0;">势力 <span class="mono nodeSizeVal" data-type="faction">0.90x</span></label>
+          <input type="range" class="nodeTypeSize" data-type="faction" min="50" max="200" value="90" style="width:100%;"/>
+        </div>
+      </div>
+    </div>
+    
+    <div class="btnbar" style="margin-top:6px;">
+      <button id="btnResetNodeSizes" class="sm" style="font-size:10px;">↻ 重置</button>
+    </div>
+  </div>
+</details>

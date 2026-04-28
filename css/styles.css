@@ -1,0 +1,34 @@
+/* ============================================= */
+/* === DND 图谱地图 - 主样式入口文件 === */
+/* === 模块化CSS架构 - AI友好版本 === */
+/* ============================================= */
+
+/*
+ * 样式模块结构：
+ * 
+ * 1. base.css        - 基础变量、CSS重置、滚动条、辅助类
+ * 2. topbar.css      - 顶部导航栏、标签页、工具栏
+ * 3. panels.css      - 下拉面板、表单元素、按钮
+ * 4. components.css  - 通用组件（卡片、芯片、折叠面板等）
+ * 5. map.css         - 地图画布、节点、边、控制器
+ * 6. floats.css      - 悬浮窗（节点信息、边信息、骰子等）
+ * 7. dialogs.css     - 对话框、Toast通知、进度条
+ * 8. role-mode.css   - PL/KP角色模式切换
+ * 9. npc-sheet.css   - NPC角色卡样式（DND/COC/PF2e）
+ * 10. dev-tools.css  - 开发者工具样式
+ * 11. responsive.css - 响应式设计
+ */
+
+/* 导入所有模块 */
+@import url('./base.css');
+@import url('./topbar.css');
+@import url('./panels.css');
+@import url('./components.css');
+@import url('./map.css');
+@import url('./floats.css');
+@import url('./dialogs.css');
+@import url('./role-mode.css');
+@import url('./npc-sheet.css');
+@import url('./dev-tools.css');
+@import url('./responsive.css');
+@import url('./theme-reset.css');

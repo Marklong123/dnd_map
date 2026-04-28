@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DND 图谱地图</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Toast容器 -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- 进度弹窗和全局组件 - 通过JS加载 -->
+  <div data-html-include="html/components/progress-modal.html"></div>
+
+  <div class="app">
+    <!-- 顶部标签栏 -->
+    <div class="topBar" id="topBar">
+      <!-- 创作区 - 核心功能 -->
+      <div class="tab-group">
+        <button class="tabBtn" id="tabGenerate" data-panel="panelGenerate" title="地图生成与布局">
+          <span class="tab-icon">🗺️</span>
+          <span class="tab-label">地图</span>
+        </button>
+        <button class="tabBtn" id="tabQuest" data-panel="panelQuest" title="战役内容管理">
+          <span class="tab-icon">📜</span>
+          <span class="tab-label">战役</span>
+        </button>
+        <button class="tabBtn" id="tabAI" data-panel="panelAI" title="AI助手配置">
+          <span class="tab-icon">🤖</span>
+          <span class="tab-label">AI</span>
+        </button>
+      </div>
+
+      <!-- 游戏工具区 -->
+      <div class="tab-group">
+        <button class="tabBtn" id="btnDiceTop" title="骰子投掷工具">
+          <span class="tab-icon">🎲</span>
+          <span class="tab-label">骰子</span>
+        </button>
+        <button class="tabBtn" id="btnEncounterTop" title="战斗站位图">
+          <span class="tab-icon">⚔️</span>
+          <span class="tab-label">战斗</span>
+        </button>
+      </div>
+
+      <!-- 系统区 -->
+      <div class="tab-group">
+        <button class="tabBtn" id="tabFile" data-panel="panelFile" title="文件导入导出">
+          <span class="tab-icon">📁</span>
+          <span class="tab-label">文件</span>
+        </button>
+        <button class="tabBtn" id="tabTools" data-panel="panelTools" title="系统设置">
+          <span class="tab-icon">⚙️</span>
+          <span class="tab-label">设置</span>
+        </button>
+        <button class="tabBtn" id="tabTokens" data-panel="panelTokens" title="Token 消耗预估">
+          <span class="tab-icon">📊</span>
+          <span class="tab-label">Token</span>
+        </button>
+      </div>
+
+      <!-- 右侧状态栏 -->
+      <div class="topbar-right">
+        <!-- KP/PL模式切换 -->
+        <div class="role-switcher" id="roleSwitcher">
+          <button class="role-btn active" id="btnRoleKP" data-role="kp" title="主持人模式 - 完整功能">
+            <span class="role-icon">📋</span>
+            <span class="role-label">KP</span>
+          </button>
+          <button class="role-btn" id="btnRolePL" data-role="pl" title="玩家模式 - 仅查看">
+            <span class="role-icon">🎭</span>
+            <span class="role-label">PL</span>
+          </button>
+        </div>
+        <!-- KP控制台按钮 -->
+        <button class="kp-console-btn" id="btnOpenKPConsole" title="弹出KP控制台">
+          🎮 <span class="console-label">控制台</span>
+        </button>
+        <div class="topbar-divider"></div>
+        <!-- 图标风格快捷切换 -->
+        <div class="icon-style-switcher" id="iconStyleSwitcher" title="切换图标风格">
+          <button class="icon-style-btn active" data-style="classic" title="经典">🎨</button>
+          <button class="icon-style-btn" data-style="dnd" title="DND">⚔️</button>
+          <button class="icon-style-btn" data-style="coc" title="COC">🐙</button>
+          <button class="icon-style-btn" data-style="w40k" title="W40K">🔧</button>
+        </div>
+        <button id="btnCenter" class="sm" title="居中视图">📍</button>
+        <div class="topbar-divider"></div>
+        <label class="topbar-toggle compact" title="暗色模式">
+          <input id="darkMode" type="checkbox" />
+          <span class="toggle-icon">🌙</span>
+        </label>
+        <div class="topbar-divider"></div>
+        <span class="badge mono" id="mapMeta" title="节点/连接">0/0</span>
+        <span class="ai-status-badge" id="aiStatusBadge" title="点击查看AI状态" style="cursor:pointer;">
+          <span class="ai-status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusLabel">未连接</span>
+        </span>
+        <span class="badge save-badge" id="saveHint">💾</span>
+      </div>
+      <!-- AI状态弹窗 -->
+      <div data-html-include="html/components/ai-status-popup.html"></div>
+    </div>
+
+    <!-- 下拉面板区域 - 通过JS动态加载 -->
+    <div data-html-include="html/panel-settings.html"></div>
+    <div data-html-include="html/panel-generate.html"></div>
+    <div data-html-include="html/panel-ai.html"></div>
+    <div data-html-include="html/panel-quest.html"></div>
+    <div data-html-include="html/panel-file.html"></div>
+    <div data-html-include="html/panel-tokens.html"></div>
+
+    <!-- 节点编辑面板 (保留在主文件中，较小) -->
+    <div class="dropPanel wide" id="panelNode" style="position:absolute;top:52px;left:8px;z-index:1000;">
+      <div class="section">
+        <div class="chip">选中节点编辑</div>
+        <label>名称</label>
+        <input id="selName" type="text" placeholder="未选择节点" disabled />
+        <div class="row">
+          <div>
+            <label>类型</label>
+            <select id="selType" disabled>
+              <optgroup label="聚落">
+                <option value="city">城市</option>
+                <option value="town">城镇</option>
+                <option value="village">村庄</option>
+                <option value="port">港口</option>
+                <option value="camp">营地</option>
+              </optgroup>
+              <optgroup label="自然">
+                <option value="forest">森林</option>
+                <option value="mountain">山脉</option>
+                <option value="swamp">沼泽</option>
+                <option value="desert">沙漠</option>
+                <option value="plains">平原</option>
+                <option value="wilderness">荒野</option>
+                <option value="lake">湖泊</option>
+                <option value="ocean">海洋</option>
+              </optgroup>
+              <optgroup label="建筑">
+                <option value="castle">城堡</option>
+                <option value="temple">神殿</option>
+                <option value="tower">塔楼</option>
+                <option value="dungeon">地下城</option>
+                <option value="ruins">废墟</option>
+                <option value="mine">矿洞</option>
+                <option value="cemetery">墓地</option>
+              </optgroup>
+              <optgroup label="特殊">
+                <option value="tavern">酒馆</option>
+                <option value="shop">商铺</option>
+                <option value="waystation">驿站</option>
+                <option value="portal">传送门</option>
+                <option value="faction">势力</option>
+                <option value="poi">兴趣点</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label>可见性</label>
+            <select id="selDiscovered" disabled>
+              <option value="true">已发现</option>
+              <option value="false">未发现</option>
+            </select>
+          </div>
+        </div>
+        <label>表面信息</label>
+        <textarea id="selSummary" placeholder="..." disabled></textarea>
+        <label>秘密信息</label>
+        <textarea id="selSecrets" placeholder="..." disabled></textarea>
+        <div class="btnbar">
+          <button id="btnApplyNode" class="primary" disabled>应用修改</button>
+          <button id="btnToggleDiscover" disabled>切换可见</button>
+          <button id="btnDeleteNode" class="bad" disabled>删除节点</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 地图画布区域 -->
+    <div class="panel mapWrap" id="mapWrap">
+      <!-- xyflow 风格的画布 -->
+      <div class="flow-container" id="flowContainer">
+        <div class="flow-grid" id="flowGrid"></div>
+        <div class="flow-viewport" id="flowViewport">
+          <svg class="flow-edges" id="flowEdges">
+            <defs>
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon class="flow-arrowhead" points="0 0, 10 3.5, 0 7" />
+              </marker>
+              <marker id="arrowhead-both" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto">
+                <polygon class="flow-arrowhead" points="10 0, 0 3.5, 10 7" />
+              </marker>
+              <!-- COC风格手绘扭曲滤镜 -->
+              <filter id="iconWarp" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="2" result="turbulence" seed="5" />
+                <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2" xChannelSelector="R"
+                  yChannelSelector="G" />
+              </filter>
+            </defs>
+          </svg>
+          <div class="flow-nodes" id="flowNodes"></div>
+        </div>
+        <!-- 控制器 -->
+        <div class="flow-controls" id="flowControls">
+          <button class="flow-control-btn" id="btnZoomIn" title="放大">+</button>
+          <button class="flow-control-btn" id="btnZoomOut" title="缩小">−</button>
+          <div class="flow-zoom-label" id="flowZoomLabel">100%</div>
+          <button class="flow-control-btn" id="btnFitView" title="适应视图">⊡</button>
+        </div>
+        <!-- 小地图 -->
+        <div class="flow-minimap" id="flowMinimap">
+          <canvas class="flow-minimap-canvas" id="flowMinimapCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- 弹窗区域 - 通过JS加载 -->
+      <div data-html-include="html/dialogs/dialog-dice.html"></div>
+      <div data-html-include="html/dialogs/dialog-battlemap.html"></div>
+      <div data-html-include="html/dialogs/dialog-prompts.html"></div>
+      <div data-html-include="html/dialogs/dialog-lists.html"></div>
+      <div data-html-include="html/components/node-mini.html"></div>
+    </div>
+  </div>
+
+  <!-- 模块化JS文件 -->
+  <script src="js/core/html-loader.js"></script>
+  <script src="js/core/config.js"></script>
+  <script src="js/core/utils.js"></script>
+  <!-- Prompts子模块（需在主入口前加载） -->
+  <script src="js/prompts/prompt-config.js"></script>
+  <script src="js/prompts/prompt-defaults.js"></script>
+  <script src="js/prompts/prompt-tier.js"></script>
+  <script src="js/prompts/prompt-quest.js"></script>
+  <script src="js/prompts/prompt-npc.js"></script>
+  <script src="js/prompts/prompt-detail.js"></script>
+  <script src="js/prompts.js"></script>
+  <script src="js/core/templates.js"></script>
+  <script src="js/services/window-manager.js"></script>
+  <script src="js/services/ai-service.js"></script>
+  <!-- FlowEngine 子模块（需按顺序加载） -->
+  <script src="js/flow-engine/state.js"></script>
+  <script src="js/flow-engine/scale.js"></script>
+  <script src="js/flow-engine/viewport.js"></script>
+  <script src="js/flow-engine/nodes.js"></script>
+  <script src="js/flow-engine/edges.js"></script>
+  <script src="js/flow-engine/layout.js"></script>
+  <script src="js/flow-engine/minimap.js"></script>
+  <script src="js/flow-engine/index.js"></script>
+  <script src="js/features/battle-map.js"></script>
+  <script src="js/features/encounter.js"></script>
+  <!-- MapData 子模块（需按顺序加载） -->
+  <script src="js/map-data/state.js"></script>
+  <script src="js/map-data/history.js"></script>
+  <script src="js/map-data/storage.js"></script>
+  <script src="js/map-data/backup.js"></script>
+  <script src="js/map-data/ui.js"></script>
+  <script src="js/map-data/nodes.js"></script>
+  <script src="js/map-data/graph.js"></script>
+  <script src="js/map-data/import-export.js"></script>
+  <script src="js/map-data/ai-presets.js"></script>
+  <script src="js/map-data/index.js"></script>
+  <!-- 生成器子模块（需在主入口前加载） -->
+  <script src="js/generators/progress.js"></script>
+  <script src="js/generators/utils.js"></script>
+  <script src="js/generators/dependency.js"></script>
+  <script src="js/generators/battlemap.js"></script>
+  <script src="js/generators/intel.js"></script>
+  <script src="js/generators/questline.js"></script>
+  <script src="js/generators/npc.js"></script>
+  <script src="js/generators/map.js"></script>
+  <script src="js/generators/index.js"></script>
+  <!-- 开发者工具 -->
+  <script src="dev/dev-locator.js"></script>
+  <!-- UI子模块 -->
+  <script src="js/ui/ui-backup.js"></script>
+  <script src="js/ui/ui-role-mode.js"></script>
+  <script src="js/ui/ui-node-style.js"></script>
+  <script src="js/ui/ui-quest-editor.js"></script>
+  <script src="js/ui/ui-node-mini.js"></script>
+  <script src="js/ui/ui-dice.js"></script>
+  <script src="js/ui/ui-ai-status-popup.js"></script>
+  <!-- UI主入口 -->
+  <script src="js/ui/ui-handlers.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- 初始化HTML加载器 -->
+  <script>
+    // 页面加载完成后加载所有HTML片段，然后启动应用
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 先加载所有HTML片段
+      await HtmlLoader.loadAll();
+      // 加载开发者模式的子面板（嵌套加载）
+      await HtmlLoader.loadAll();
+      console.log('[App] HTML fragments loaded');
+
+      // 通知main.js可以启动了
+      window.dispatchEvent(new CustomEvent('html-loaded'));
+    });
+  </script>
+</body>
+
+</html>

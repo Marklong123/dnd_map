@@ -1,0 +1,236 @@
+<!-- 设置面板 (panelTools) -->
+<div class="dropPanel wide" id="panelTools" style="position:absolute;top:52px;left:8px;z-index:1000;">
+  <div class="panel-title-bar">
+    <div class="panel-title">
+      <span class="title-icon">⚙️</span>
+      <span>系统设置</span>
+    </div>
+  </div>
+  
+  <!-- 画布与显示设置 -->
+  <details class="detailsBox" open>
+    <summary>
+      <span class="summary-icon">🖼️</span>
+      <span class="summary-text">画布设置</span>
+    </summary>
+    <div class="details-content">
+      <!-- 图标风格选择 -->
+      <div style="margin-bottom:14px;">
+        <label><span class="label-icon">🎨</span> 图标风格</label>
+        <select id="iconStyleSelect" style="width:100%;">
+          <option value="classic">🎨 经典 - 原版彩色填充</option>
+          <option value="dnd">⚔️ DND简洁 - 纯几何符号</option>
+          <option value="coc">🐙 COC扭曲 - 全曲线有机造型</option>
+          <option value="w40k">🔧 W40K机械 - 硬边几何六边形</option>
+        </select>
+        <div class="hint-box" style="margin-top:6px;padding:6px 10px;">
+          <span class="hint-icon">💡</span>
+          <span id="iconStyleDesc" style="font-size:11px;">原版彩色填充图标</span>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>🔲 全局图标透明度 <span id="globalNodeOpacityVal" class="mono">100%</span></label>
+        <input type="range" id="globalNodeOpacity" min="50" max="200" value="100" style="width:100%;cursor:pointer;"/>
+        <div class="tiny" style="margin-top:2px;color:var(--ink-muted);">50%-200%：调低更透明，调高更不透明</div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>网格透明度 <span id="gridOpacityVal" class="mono">15%</span></label>
+        <input type="range" id="gridOpacity" min="0" max="50" value="15" style="width:100%;cursor:pointer;"/>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>🛤️ 道路名称透明度 <span id="roadLabelOpacityVal" class="mono">100%</span></label>
+        <input type="range" id="roadLabelOpacity" min="0" max="100" value="100" style="width:100%;cursor:pointer;"/>
+        <div class="tiny" style="margin-top:2px;color:var(--ink-muted);">设为0可完全隐藏道路名称</div>
+      </div>
+      <div class="btnbar" style="margin-top:0;">
+        <button id="btnGlobalBg"><span class="btn-icon">📷</span> 背景图</button>
+        <button id="btnGlobalBgClear" class="bad"><span class="btn-icon">🗑️</span> 清除背景</button>
+        <input id="fileGlobalBg" type="file" accept="image/*" class="hidden" />
+      </div>
+    </div>
+  </details>
+  
+  <!-- Prompt模板管理 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">📝</span>
+      <span class="summary-text">Prompt模板</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box">
+        <span class="hint-icon">💡</span>
+        <span>自定义AI生成使用的提示词</span>
+      </div>
+      <div class="quick-actions" style="margin-top:8px;">
+        <button id="btnPromptMgr" class="quick-action-btn">
+          <span class="action-icon">🎯</span>
+          <span class="action-label">系统</span>
+        </button>
+        <button id="btnViewBmPrompt" class="quick-action-btn">
+          <span class="action-icon">🗺️</span>
+          <span class="action-label">地图</span>
+        </button>
+        <button id="btnIntelPromptMgr" class="quick-action-btn">
+          <span class="action-icon">🔍</span>
+          <span class="action-label">情报</span>
+        </button>
+        <button id="btnRulePromptMgr" class="quick-action-btn">
+          <span class="action-icon">📚</span>
+          <span class="action-label">规则</span>
+        </button>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 地图与旅行设置 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">🗺️</span>
+      <span class="summary-text">地图与旅行</span>
+    </summary>
+    <div class="details-content">
+      <div class="hint-box" style="margin-bottom:10px;">
+        <span class="hint-icon">💡</span>
+        <span>调整行进速度用于计算旅程时间（点击道路查看）</span>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label>🚶 基础行进速度 <span id="travelSpeedVal" class="mono">30</span> km/天</label>
+        <input type="range" id="travelSpeed" min="5" max="100" value="30" style="width:100%;cursor:pointer;"/>
+        <div class="tiny" style="margin-top:2px;color:var(--ink-muted);">设定徒步/小径的基础速度，用于计算行程天数</div>
+      </div>
+      <div style="margin-bottom:10px;padding:10px;background:rgba(0,0,0,0.04);border-radius:8px;">
+        <div style="font-weight:600;margin-bottom:6px;font-size:11px;">📊 地形速度系数</div>
+        <div style="font-size:10px;line-height:1.8;color:var(--ink-muted);">
+          <div>🛤️ 大道: ×1.33 = <span class="terrain-speed-road">40</span> km/天</div>
+          <div>🥾 小径: ×1.00 = <span class="terrain-speed-trail">30</span> km/天</div>
+          <div>🌿 荒野: ×0.67 = <span class="terrain-speed-wilderness">20</span> km/天</div>
+          <div>🚣 水路: ×1.67 = <span class="terrain-speed-river">50</span> km/天</div>
+          <div>⛵ 海路: ×3.33 = <span class="terrain-speed-sea">100</span> km/天</div>
+          <div>🕳️ 地下: ×0.50 = <span class="terrain-speed-underground">15</span> km/天</div>
+        </div>
+      </div>
+      <div style="padding:8px;background:rgba(139,86,215,0.08);border:1px solid rgba(139,86,215,0.2);border-radius:8px;">
+        <div style="font-size:10px;color:#6b4da0;">
+          <strong>📏 地图布局</strong>由左下角<strong>比例尺</strong>决定（默认1格=25km）<br/>
+          <strong>⏱️ 行程时间</strong>由此处<strong>行进速度</strong>计算
+        </div>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 编辑操作 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">✏️</span>
+      <span class="summary-text">编辑操作</span>
+    </summary>
+    <div class="details-content">
+      <div class="quick-actions">
+        <button id="btnUndo" class="quick-action-btn" disabled title="Ctrl+Z">
+          <span class="action-icon">↶</span>
+          <span class="action-label">撤销</span>
+        </button>
+        <button id="btnRedo" class="quick-action-btn" disabled title="Ctrl+Y">
+          <span class="action-icon">↷</span>
+          <span class="action-label">重做</span>
+        </button>
+        <button id="btnAutoLayout" class="quick-action-btn" title="自动整理布局">
+          <span class="action-icon">📐</span>
+          <span class="action-label">整理</span>
+        </button>
+      </div>
+    </div>
+  </details>
+  
+  <!-- 数据管理 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">💾</span>
+      <span class="summary-text">数据管理</span>
+    </summary>
+    <div class="details-content">
+      <div class="btnbar" style="margin-top:0;">
+        <button id="btnViewStorage"><span class="btn-icon">👁️</span> 查看</button>
+        <button id="btnExportStorage"><span class="btn-icon">📤</span> 备份</button>
+        <button id="btnClearStorage" class="bad"><span class="btn-icon">🗑️</span> 清空</button>
+      </div>
+      <div id="storageInfo" class="tiny mono" style="margin-top:10px;padding:10px;background:rgba(0,0,0,0.06);border-radius:8px;max-height:80px;overflow-y:auto;">
+        点击"查看"查看详情
+      </div>
+    </div>
+  </details>
+  
+  <!-- 快捷键与帮助 -->
+  <details class="detailsBox">
+    <summary>
+      <span class="summary-icon">⌨️</span>
+      <span class="summary-text">快捷键</span>
+    </summary>
+    <div class="details-content">
+      <div class="tiny" style="line-height:1.8;">
+        <div><kbd>Delete</kbd> 删除节点 · <kbd>Esc</kbd> 关闭弹窗</div>
+        <div><kbd>Ctrl+Z</kbd> 撤销 · <kbd>Ctrl+Y</kbd> 重做</div>
+        <div><kbd>滚轮</kbd> 缩放 · <kbd>拖拽</kbd> 平移画布</div>
+      </div>
+      <button id="btnHelp" style="margin-top:10px;width:100%;">❓ 查看帮助</button>
+    </div>
+  </details>
+  
+  <!-- 开发者选项 -->
+  <details class="detailsBox dev-options-hidden" id="devOptionsPanel" style="opacity:0.3;">
+    <summary style="font-size:10px;color:#999;">
+      <span class="summary-icon">🔧</span>
+      <span class="summary-text">开发者选项</span>
+    </summary>
+    <div class="details-content" style="font-size:11px;">
+      <div class="hint-box" style="margin-top:0;margin-bottom:10px;background:rgba(220,53,69,0.1);border-color:rgba(220,53,69,0.3);">
+        <span class="hint-icon">⚠️</span>
+        <span style="color:#721c24;">此区域仅供开发调试使用</span>
+      </div>
+      
+      <!-- 开发者模式开关 -->
+      <div style="margin-bottom:12px;padding:10px;background:rgba(139,86,215,0.1);border:1px solid rgba(139,86,215,0.3);border-radius:8px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+          <input id="devModeToggle" type="checkbox"/>
+          <span style="font-weight:600;color:#8b56d7;">🎨 开发者模式</span>
+        </label>
+        <div style="font-size:10px;color:#666;margin-top:4px;margin-left:24px;">
+          开启后，点击节点可直接调整该类型的透明度和大小
+        </div>
+        <div id="devModeIndicator" style="display:none;font-size:10px;color:#8b56d7;margin-top:6px;padding:4px 8px;background:rgba(139,86,215,0.15);border-radius:4px;">
+          ✓ 开发者模式已激活
+        </div>
+      </div>
+      
+      <!-- 元素定位器开关 -->
+      <div style="margin-bottom:12px;padding:10px;background:rgba(233,69,96,0.1);border:1px solid rgba(233,69,96,0.3);border-radius:8px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+          <input id="devLocatorToggle" type="checkbox"/>
+          <span style="font-weight:600;color:#e94560;">🎯 元素定位器</span>
+        </label>
+        <div style="font-size:10px;color:#666;margin-top:4px;margin-left:24px;">
+          开启后，点击页面元素可获取精确的代码定位信息
+        </div>
+        <div id="devLocatorIndicator" style="display:none;font-size:10px;color:#e94560;margin-top:6px;padding:4px 8px;background:rgba(233,69,96,0.15);border-radius:4px;">
+          ✓ 元素定位器已激活 - 点击任意元素查看信息
+        </div>
+      </div>
+      
+      <!-- 节点样式导入导出 -->
+      <div style="margin-bottom:12px;padding:10px;background:rgba(0,0,0,0.04);border-radius:8px;">
+        <div style="font-weight:600;margin-bottom:8px;">📦 节点样式预设</div>
+        <div class="btnbar" style="margin:0;">
+          <button id="btnExportNodeStyle" class="sm">📤 导出</button>
+          <button id="btnImportNodeStyle" class="sm">📥 导入</button>
+          <input id="fileNodeStyle" type="file" accept="application/json" class="hidden"/>
+        </div>
+      </div>
+      
+      <!-- 节点图标透明度设置 - 已移至单独文件 panel-settings-dev.html -->
+      <div data-html-include="html/panel-settings-dev-opacity.html"></div>
+      
+      <!-- 节点图标大小设置 - 已移至单独文件 -->
+      <div data-html-include="html/panel-settings-dev-size.html"></div>
+    </div>
+  </details>
+</div>

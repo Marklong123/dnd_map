@@ -1,0 +1,235 @@
+<!-- 地图生成面板 (panelGenerate) -->
+<div class="dropPanel xwide" id="panelGenerate" style="position:absolute;top:52px;left:8px;z-index:1000;max-width:720px;">
+  <div class="panel-title-bar">
+    <div class="panel-title">
+      <span class="title-icon">🗺️</span>
+      <span>地图工作台</span>
+    </div>
+  </div>
+  
+  <!-- 快捷工具栏 -->
+  <div class="quick-actions" style="margin-bottom:14px;">
+    <button class="quick-action-btn" id="btnExpand" title="扩展选中节点">
+      <span class="action-icon">➕</span>
+      <span class="action-label">扩展</span>
+    </button>
+    <button class="quick-action-btn" id="btnAutoLayoutPanel" title="整理布局">
+      <span class="action-icon">📐</span>
+      <span class="action-label">整理</span>
+    </button>
+    <button class="quick-action-btn" id="btnRegenerateMap" title="重新生成地图（保留设定）">
+      <span class="action-icon">🔄</span>
+      <span class="action-label">重生成</span>
+    </button>
+    <button class="quick-action-btn" id="btnLegacyGen" title="快速生成" style="opacity:0.7;">
+      <span class="action-icon">⚡</span>
+      <span class="action-label">快速</span>
+    </button>
+  </div>
+  
+  <!-- 生成向导 -->
+  <details class="detailsBox" open>
+    <summary>
+      <span class="summary-icon">✨</span>
+      <span class="summary-text">AI生成向导</span>
+      <span class="summary-badge">推荐</span>
+    </summary>
+    <div class="details-content">
+      <!-- 步骤指示器 -->
+      <div class="step-indicator" id="genStepIndicator">
+        <div class="step-item active" data-step="1">
+          <span class="step-number">1</span>
+          <span>设定</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="2">
+          <span class="step-number">2</span>
+          <span>预览</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item" data-step="3">
+          <span class="step-number">3</span>
+          <span>生成</span>
+        </div>
+      </div>
+      
+      <!-- 生成模式选择 -->
+      <div class="mode-selector" style="margin-bottom:14px;">
+        <label class="mode-option selected" id="modeQuestFirst">
+          <input type="radio" name="genMode" id="genModeQuestFirst" value="questFirst" checked/>
+          <div class="mode-content">
+            <div class="mode-title"><span class="mode-icon">📜</span> 任务优先</div>
+            <div class="mode-desc">先设计故事线，再生成地点</div>
+          </div>
+        </label>
+        <label class="mode-option" id="modeNodeFirst">
+          <input type="radio" name="genMode" id="genModeNodeFirst" value="nodeFirst"/>
+          <div class="mode-content">
+            <div class="mode-title"><span class="mode-icon">🗺️</span> 地图优先</div>
+            <div class="mode-desc">先生成地点，再编织故事</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- 第一步：输入战役设定 -->
+      <div id="genStep1">
+        <!-- 模板选择器 -->
+        <div class="template-section" id="templateSection">
+          <div class="template-header">
+            <span class="template-icon">📚</span>
+            <span class="template-label">快速开始</span>
+            <button class="template-toggle-btn" id="btnToggleTemplates" title="展开/收起">▼</button>
+          </div>
+          <div class="template-selector" id="templateSelector" style="display:none;"></div>
+        </div>
+        
+        <label><span class="label-icon">📖</span> 故事背景</label>
+        <textarea id="campaign" placeholder="描述你的冒险：玩家从哪里出发？要对抗什么敌人？最终目标是什么？" style="min-height:90px;"></textarea>
+        
+        <div class="row">
+          <div>
+            <label><span class="label-icon">📚</span> 规则</label>
+            <select id="ruleSystem">
+              <option value="dnd5e" selected>D&D 5e</option>
+              <option value="dnd3.5">D&D 3.5</option>
+              <option value="pf2e">Pathfinder 2e</option>
+              <option value="coc7">CoC 7版</option>
+              <option value="fate">FATE</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+          <div>
+            <label><span class="label-icon">🎭</span> 氛围</label>
+            <select id="style">
+              <option value="parchment">🏰 古典奇幻</option>
+              <option value="dark" selected>🌑 黑暗风格</option>
+              <option value="bright">☀️ 英雄史诗</option>
+              <option value="nautical">🌊 海洋冒险</option>
+              <option value="sci-fi">🚀 科幻魔法</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div>
+            <label><span class="label-icon">🌍</span> 范围</label>
+            <select id="scope">
+              <option value="region" selected>📍 区域</option>
+              <option value="city">🏙️ 城市</option>
+              <option value="dungeon">🏚️ 地下城</option>
+              <option value="world">🌐 世界</option>
+            </select>
+          </div>
+          <div>
+            <label><span class="label-icon">⚔️</span> 等级区间</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input id="levelMin" type="number" min="1" max="20" value="1" style="width:60px;text-align:center;" title="最低等级"/>
+              <span style="color:var(--ink-muted);">~</span>
+              <input id="levelMax" type="number" min="1" max="20" value="10" style="width:60px;text-align:center;" title="最高等级"/>
+              <span style="color:var(--ink-muted);font-size:11px;">级</span>
+            </div>
+          </div>
+        </div>
+        
+        <details class="detailsBox" style="margin-top:12px;">
+          <summary>
+            <span class="summary-icon">🎚️</span>
+            <span class="summary-text">高级选项</span>
+          </summary>
+          <div class="details-content">
+            <div class="row">
+              <div>
+                <label>主线阶段</label>
+                <input id="mainQuestCount" type="number" min="3" max="10" value="5"/>
+              </div>
+              <div>
+                <label>阶段地点</label>
+                <input id="mainNodesPerStage" type="number" min="1" max="5" value="2"/>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>支线数量</label>
+                <input id="sideQuestCount" type="number" min="0" max="8" value="3"/>
+              </div>
+              <div>
+                <label>支线地点</label>
+                <input id="sideNodesPerQuest" type="number" min="1" max="5" value="2"/>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:8px;">
+              <input id="allowNestedSide" type="checkbox"/>
+              <span>允许支线嵌套</span>
+            </label>
+          </div>
+        </details>
+        
+        <div class="btnbar" id="genStep1Buttons">
+          <button class="good" id="btnGenQuestlines"><span class="btn-icon">✨</span> 生成任务线</button>
+          <button class="primary" id="btnGenNodesFirst" style="display:none;"><span class="btn-icon">✨</span> 生成地图</button>
+        </div>
+      </div>
+
+      <!-- 第二步A：任务线预览 -->
+      <div id="genStep2A" style="display:none;">
+        <div class="card">
+          <div id="questlinePreview" style="max-height:180px;overflow-y:auto;">
+            <div class="tiny" style="color:#8b7355;text-align:center;padding:16px;">任务线预览...</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>节点密度</label>
+            <select id="density">
+              <option value="low">稀疏</option>
+              <option value="mid" selected>中等</option>
+              <option value="high">密集</option>
+            </select>
+          </div>
+          <div>
+            <label>嵌套层数</label>
+            <input id="nestedSideDepth" type="number" min="1" max="3" value="1"/>
+          </div>
+        </div>
+        <label>补充说明</label>
+        <textarea id="prompt" placeholder="可选：添加更多要求..." style="min-height:60px;"></textarea>
+        <div class="btnbar">
+          <button id="btnBackToStep1A"><span class="btn-icon">←</span> 返回</button>
+          <button id="btnEditQuestlines" class="warn"><span class="btn-icon">✏️</span> 编辑</button>
+          <button class="good" id="btnGenMapFromQuests"><span class="btn-icon">🗺️</span> 生成地图</button>
+        </div>
+      </div>
+
+      <!-- 第二步B：节点预览 -->
+      <div id="genStep2B" style="display:none;">
+        <div class="hint-box">
+          <span class="hint-icon">💡</span>
+          <span>地图节点已生成，检查后设计任务线</span>
+        </div>
+        <div class="card">
+          <div id="nodePreview" style="max-height:180px;overflow-y:auto;">
+            <div class="tiny" style="color:#8b7355;text-align:center;padding:16px;">节点预览...</div>
+          </div>
+        </div>
+        <div class="btnbar">
+          <button id="btnBackToStep1B"><span class="btn-icon">←</span> 返回</button>
+          <button class="good" id="btnGenQuestsFromNodes"><span class="btn-icon">📜</span> 生成任务线</button>
+        </div>
+      </div>
+
+      <!-- 第三步B：确认任务线 -->
+      <div id="genStep3B" style="display:none;">
+        <div class="card">
+          <div id="questlinePreviewB" style="max-height:180px;overflow-y:auto;">
+            <div class="tiny" style="color:#8b7355;text-align:center;padding:16px;">任务线预览...</div>
+          </div>
+        </div>
+        <div class="btnbar">
+          <button id="btnBackToStep2B"><span class="btn-icon">←</span> 返回</button>
+          <button id="btnEditQuestlinesB" class="warn"><span class="btn-icon">✏️</span> 编辑</button>
+          <button class="good" id="btnApplyQuestsToNodes"><span class="btn-icon">✓</span> 完成</button>
+        </div>
+      </div>
+    </div>
+  </details>
+</div>

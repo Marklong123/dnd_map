@@ -1,0 +1,414 @@
+/* ============================================= */
+/* === NPC角色卡面板样式 === */
+/* ============================================= */
+
+/* NPC面板悬浮窗 */
+.npc-sheet-float{
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3100;
+  width: 420px;
+  max-width: 95vw;
+  max-height: 85vh;
+  overflow: hidden;
+  background: var(--parchment);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+  animation: sheetSlideIn 0.2s ease-out;
+}
+@keyframes sheetSlideIn{
+  from{ opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.95); }
+  to{ opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.npc-sheet-header{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: #fff;
+  cursor: move;
+}
+.sheet-header-icon{
+  font-size: 18px;
+}
+.sheet-header-title{
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  flex: 1;
+}
+.sheet-header-rule{
+  font-size: 11px;
+  padding: 3px 10px;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+.sheet-close-btn{
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+}
+.sheet-close-btn:hover{
+  background: rgba(255,255,255,0.35);
+}
+
+.npc-sheet-body{
+  max-height: calc(85vh - 56px);
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* NPC角色卡基础样式 */
+.npc-sheet{
+  padding: 16px;
+}
+
+/* 角色卡头部 */
+.npc-sheet .sheet-header{
+  text-align: center;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+  cursor: default;
+}
+.npc-sheet .sheet-name{
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.npc-sheet .sheet-subtitle{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-light);
+  margin-bottom: 8px;
+}
+.npc-sheet .sheet-meta{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.npc-sheet .meta-item{
+  padding: 2px 10px;
+  background: var(--parchment-dark);
+  border-radius: var(--radius-sm);
+}
+.npc-sheet .meta-item.attitude{
+  font-weight: 700;
+  background: transparent;
+}
+.npc-sheet .meta-divider{
+  color: var(--border);
+}
+
+/* 角色卡区块 */
+.npc-sheet .sheet-section{
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--parchment-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.npc-sheet .section-title{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-light);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.npc-sheet .section-content{
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* 战斗数据区块 */
+.npc-sheet .stats-section{
+  background: linear-gradient(135deg, rgba(45,74,90,0.08) 0%, rgba(45,74,90,0.15) 100%);
+  border-color: rgba(45,74,90,0.3);
+}
+.npc-sheet .stats-section .section-title{
+  color: var(--ocean);
+}
+
+/* 属性网格 - D&D风格 */
+.npc-sheet .stat-grid.dnd,
+.npc-sheet .stat-grid.pf2e{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.npc-sheet .stat-box{
+  text-align: center;
+  padding: 10px 8px;
+  background: var(--parchment);
+  border: 2px solid var(--ocean);
+  border-radius: var(--radius-md);
+}
+.npc-sheet .stat-label{
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ocean);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.npc-sheet .stat-value{
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+.npc-sheet .stat-value.hp{
+  color: var(--crimson);
+}
+.npc-sheet .stat-value.ac{
+  color: var(--forest);
+}
+
+/* 能力描述 */
+.npc-sheet .abilities-section{
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.5);
+  border-radius: var(--radius-sm);
+}
+.npc-sheet .abilities-label{
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.npc-sheet .abilities-content{
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* 服务标签 */
+.npc-sheet .services-list{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.npc-sheet .service-tag{
+  padding: 4px 10px;
+  background: var(--forest);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 任务线索 */
+.npc-sheet .quest-hooks-list{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.npc-sheet .quest-hook-item{
+  font-size: 12px;
+  color: var(--ocean);
+  padding: 4px 8px;
+  background: rgba(45,74,90,0.08);
+  border-radius: var(--radius-sm);
+}
+
+/* 秘密区块 */
+.npc-sheet .secret-section{
+  background: linear-gradient(135deg, rgba(139,38,53,0.06) 0%, rgba(139,38,53,0.12) 100%);
+  border-color: rgba(139,38,53,0.25);
+}
+.npc-sheet .secret-title{
+  color: var(--crimson) !important;
+  cursor: pointer;
+}
+.npc-sheet .secret-content{
+  color: var(--crimson);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* 底部位置信息 */
+.npc-sheet .sheet-footer{
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--parchment-dark);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+.npc-sheet .location-info{
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* ============================================= */
+/* === COC角色卡特殊样式 === */
+/* ============================================= */
+
+.npc-sheet.coc .sheet-header.coc-header{
+  background: transparent;
+  border-bottom: 3px double var(--ink);
+}
+.npc-sheet.coc .sheet-name{
+  font-family: 'Times New Roman', serif;
+  letter-spacing: 2px;
+}
+
+/* COC八维属性网格 */
+.npc-sheet .stat-grid.coc-attrs{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.npc-sheet .stat-box.coc-attr{
+  text-align: center;
+  padding: 8px 4px;
+  background: var(--parchment);
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-sm);
+}
+.npc-sheet .stat-box.coc-attr .stat-label{
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.npc-sheet .stat-box.coc-attr .stat-value{
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+}
+.npc-sheet .stat-box.coc-attr .stat-half,
+.npc-sheet .stat-box.coc-attr .stat-fifth{
+  font-size: 10px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+}
+
+/* COC衍生属性 */
+.npc-sheet .derived-section{
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.npc-sheet .derived-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.npc-sheet .derived-box{
+  text-align: center;
+  padding: 10px 8px;
+  background: var(--parchment-light);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.npc-sheet .derived-label{
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.npc-sheet .derived-value{
+  font-size: 18px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+.npc-sheet .san-box{
+  border-color: var(--royal-purple);
+}
+.npc-sheet .san-box .derived-label{
+  color: var(--royal-purple);
+}
+.npc-sheet .san-box .derived-value{
+  color: var(--royal-purple);
+}
+.npc-sheet .luck-box{
+  border-color: var(--gold);
+}
+.npc-sheet .luck-box .derived-value{
+  color: var(--gold-dark);
+}
+.npc-sheet .hp-box{
+  border-color: var(--crimson);
+}
+.npc-sheet .hp-box .derived-value{
+  color: var(--crimson);
+}
+.npc-sheet .mp-box{
+  border-color: var(--ocean);
+}
+.npc-sheet .mp-box .derived-value{
+  color: var(--ocean);
+}
+
+/* 技能内容 */
+.npc-sheet .skills-content{
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.6;
+  padding: 8px;
+  background: rgba(255,255,255,0.5);
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================= */
+/* === PF2e角色卡特殊样式 === */
+/* ============================================= */
+
+.npc-sheet.pf2e .sheet-header.pf2e-header{
+  background: transparent;
+  border-bottom: 2px solid var(--crimson);
+}
+.npc-sheet.pf2e .sheet-name{
+  color: var(--crimson);
+}
+
+/* 暗色模式适配 */
+body.dark-mode .npc-sheet-float{
+  background: var(--parchment);
+  border-color: var(--gold);
+}
+body.dark-mode .npc-sheet .sheet-section{
+  background: var(--parchment-dark);
+}
+body.dark-mode .npc-sheet .stat-box{
+  background: var(--parchment-dark);
+}
+body.dark-mode .npc-sheet .derived-box{
+  background: var(--parchment-dark);
+}

@@ -1,0 +1,100 @@
+<!-- 节点信息悬浮窗 (nodeMini) -->
+<div class="dropPanel wide" id="nodeMini" style="position:absolute;display:none;z-index:1500;max-height:75vh;overflow-y:auto;">
+  <div class="popupArrow" id="nodeMiniArrow"></div>
+  
+  <!-- 头部 -->
+  <div id="nodeMiniHeader">
+    <div class="chip">📍 地点详情</div>
+    <button id="btnNodeMiniClose" data-nodrag>✕ 关闭</button>
+  </div>
+  
+  <!-- 内容区 -->
+  <div class="node-mini-body" style="padding:0 16px 16px;">
+    <!-- 标题和元信息 -->
+    <div class="nodeBoxTitle" id="nodeMiniTitle">—</div>
+    <div class="nodeMetaLine">
+      <span class="pillSmall type-tag" id="nodeMiniType">类型</span>
+      <span class="pillSmall" id="nodeMiniDisc">可见性</span>
+      <span class="pillSmall mono" id="nodeMiniId" style="font-size:10px;">ID</span>
+    </div>
+    
+    <!-- 基础信息区 -->
+    <details class="detailsBox" open style="margin-bottom:12px;">
+      <summary>
+        <span class="summary-icon">📋</span>
+        <span class="summary-text">基础信息</span>
+      </summary>
+      <div class="details-content" style="padding:12px;">
+        <div class="info-card summary-card" style="margin-bottom:0;">
+          <div class="card-label">👁️ 表面描述</div>
+          <div class="card-content" id="nodeMiniSummary">—</div>
+        </div>
+      </div>
+    </details>
+    
+    <!-- 秘密信息区 - 直接显示 -->
+    <div class="secret-panel" style="margin-bottom:12px;">
+      <div class="secret-header">
+        <span class="secret-icon">🔒</span>
+        <span class="secret-title">秘密信息（仅KP可见）</span>
+      </div>
+      <div class="secret-body">
+        <div id="nodeMiniSecrets" class="secret-content">—</div>
+      </div>
+    </div>
+    
+    <!-- 情报区（可能隐藏） -->
+    <details class="detailsBox" id="nodeMiniIntelWrap" style="margin-bottom:12px;display:none;">
+      <summary>
+        <span class="summary-icon">📜</span>
+        <span class="summary-text">详细情报</span>
+      </summary>
+      <div class="details-content" style="padding:12px;">
+        <div class="info-card intel-card" style="margin-bottom:0;">
+          <div class="card-label">🔮 情报内容</div>
+          <div class="card-content" id="nodeMiniIntel" style="font-style:italic;">—</div>
+        </div>
+      </div>
+    </details>
+    
+    <!-- NPC和任务区 -->
+    <details class="detailsBox" id="nodeMiniCharQuestWrap" style="margin-bottom:12px;display:none;">
+      <summary>
+        <span class="summary-icon">👥</span>
+        <span class="summary-text">角色与任务</span>
+      </summary>
+      <div class="details-content" style="padding:12px;">
+        <!-- NPC列表 -->
+        <div class="info-card npc-card" id="nodeMiniNPCWrap" style="display:none;margin-bottom:10px;">
+          <div class="card-label">👤 此地NPC</div>
+          <div class="npc-list" id="nodeMiniNPCs"></div>
+        </div>
+        <!-- 任务列表 -->
+        <div class="info-card quest-card" id="nodeMiniQuestWrap" style="display:none;margin-bottom:0;">
+          <div class="card-label">⚔️ 相关任务</div>
+          <div class="quest-list" id="nodeMiniQuests"></div>
+        </div>
+      </div>
+    </details>
+  </div>
+  
+  <!-- 小地图生成提示栏 -->
+  <div class="node-mini-tip" id="nodeMiniTip" style="margin:0 16px 12px;padding:10px 12px;background:linear-gradient(135deg, rgba(251,191,36,0.12) 0%, rgba(251,191,36,0.06) 100%);border:1px solid rgba(251,191,36,0.4);border-radius:8px;">
+    <div style="display:flex;align-items:flex-start;gap:8px;">
+      <span style="font-size:16px;">💡</span>
+      <div style="flex:1;">
+        <div style="font-size:12px;font-weight:600;color:#a16207;margin-bottom:4px;">生成小地图前建议</div>
+        <div style="font-size:11px;color:#6d5a45;line-height:1.5;">先生成<strong>任务链</strong>和<strong>NPC</strong>，可以让小地图自动包含相关角色和任务目标。</div>
+      </div>
+      <button id="btnNodeMiniOpenQuest" class="sm" style="padding:4px 10px;font-size:11px;white-space:nowrap;background:#fbbf24;border-color:#d4a020;color:#3d2914;" title="打开战役面板">📜 战役</button>
+    </div>
+  </div>
+  
+  <!-- 操作按钮区 -->
+  <div class="node-actions">
+    <button id="btnNodeMiniOpenBM" class="primary">🗺️ 打开小地图</button>
+    <button id="btnNodeMiniGenBM" class="good">✨ AI生成地图</button>
+    <button id="btnNodeMiniExpand" class="warn">🔄 AI扩展节点</button>
+    <button id="btnNodeMiniDelete" class="bad">🗑️ 删除节点</button>
+  </div>
+</div>

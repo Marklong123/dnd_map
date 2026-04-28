@@ -1,0 +1,137 @@
+<!-- 生成进度弹窗 -->
+<div class="gen-progress-modal-backdrop" id="genProgressBackdrop"></div>
+<div class="gen-progress-modal" id="genProgressModal">
+  <div class="gen-progress-header">
+    <div class="gen-progress-icon" id="genProgressIcon">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+      </svg>
+    </div>
+    <div class="gen-progress-title" id="genProgressTitle">正在生成地图...</div>
+  </div>
+  <div class="gen-progress-stage" id="genProgressStage">准备中...</div>
+  <!-- 步骤指示器 -->
+  <div class="step-indicator" id="genStepIndicator" style="display:none;">
+    <div class="step-item" data-step="1">
+      <span class="step-number">1</span>
+      <span>框架生成</span>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" data-step="2">
+      <span class="step-number">2</span>
+      <span>内容构建</span>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" data-step="3">
+      <span class="step-number">3</span>
+      <span>地图完成</span>
+    </div>
+  </div>
+  <!-- 子阶段显示 -->
+  <div class="gen-progress-sub-stage" id="genProgressSubStage" style="display:none;"></div>
+  <div class="gen-progress-bar-wrap">
+    <div class="gen-progress-bar" id="genProgressBar"></div>
+  </div>
+  <!-- 子进度条 -->
+  <div class="gen-progress-bar-wrap gen-progress-sub-bar-wrap" id="genProgressSubBarWrap" style="display:none;">
+    <div class="gen-progress-bar gen-progress-sub-bar" id="genProgressSubBar"></div>
+  </div>
+  <div class="gen-progress-stats">
+    <span id="genProgressPercent">0%</span>
+    <span id="genProgressTime">已用时: 0s</span>
+    <span id="genProgressEta" style="display:none;">预计剩余: --</span>
+  </div>
+  <!-- 批量生成详情 -->
+  <div class="gen-progress-details" id="genProgressDetails" style="display:none;">
+    <div class="gen-progress-details-row">
+      <span>完成: <strong id="genProgressCompleted">0</strong></span>
+      <span>失败: <strong id="genProgressFailed">0</strong></span>
+      <span>剩余: <strong id="genProgressRemaining">0</strong></span>
+    </div>
+  </div>
+  <div class="gen-progress-message" id="genProgressMessage" style="display:none;"></div>
+  <!-- 取消按钮 -->
+  <button class="gen-progress-cancel" id="genProgressCancel" style="display:none;">取消生成</button>
+  <button class="gen-progress-close" id="genProgressClose">完成</button>
+</div>
+
+<!-- AI错误悬浮窗（人性化版本） -->
+<div class="ai-error-float" id="aiErrorFloat">
+  <div class="ai-error-float-header">
+    <div class="ai-error-float-title" id="aiErrorTitle">⚠ AI 请求错误</div>
+    <button class="ai-error-float-close" id="btnAiErrorClose">✕</button>
+  </div>
+  <div class="ai-error-float-body">
+    <div class="error-title" id="aiErrorTitleText">发生错误</div>
+    <div class="error-desc" id="aiErrorDesc">—</div>
+    <button class="error-action-btn" id="aiErrorActionBtn" style="display:none;">操作</button>
+  </div>
+  <div class="ai-error-float-detail" id="aiErrorDetail" style="display:none;">
+    <details>
+      <summary>技术详情</summary>
+      <div class="mono" id="aiErrorBody">—</div>
+    </details>
+  </div>
+  <div class="ai-error-float-time" id="aiErrorTime"></div>
+</div>
+
+<!-- 节点选择引导弹窗 -->
+<div class="node-select-guide-backdrop" id="nodeSelectGuideBackdrop" style="display:none;"></div>
+<div class="node-select-guide" id="nodeSelectGuide" style="display:none;">
+  <div class="guide-header">
+    <span class="guide-icon">📍</span>
+    <span class="guide-title">请先选择一个节点</span>
+  </div>
+  <div class="guide-content">
+    <div class="guide-action-name" id="guideActionName">生成情报</div>
+    <div class="guide-action-desc" id="guideActionDesc">此操作需要先选择一个地图节点</div>
+  </div>
+  <div class="guide-quick-select" id="guideQuickSelect">
+    <!-- 快速选择按钮将由JS动态生成 -->
+  </div>
+  <div class="guide-footer">
+    <button class="guide-cancel-btn" id="guideCancel">取消</button>
+    <button class="guide-select-btn" id="guideSelectOnMap">在地图上选择</button>
+  </div>
+</div>
+
+<!-- 节点样式调整浮窗（开发者模式） -->
+<div class="dropPanel" id="nodeStyleFloat"
+  style="position:fixed;display:none;z-index:3000;min-width:280px;max-width:320px;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.25);">
+  <div id="nodeStyleFloatHeader"
+    style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:move;padding-bottom:8px;border-bottom:1px solid var(--border);">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-size:16px;" id="nodeStyleIcon">🏠</span>
+      <div>
+        <div style="font-weight:700;font-size:13px;color:var(--ink);" id="nodeStyleTypeName">城市</div>
+        <div style="font-size:10px;color:var(--ink-muted);">类型: <span id="nodeStyleTypeKey">city</span></div>
+      </div>
+    </div>
+    <button id="btnNodeStyleClose" style="padding:4px 10px;font-size:11px;" data-nodrag>✕</button>
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <label style="font-size:11px;margin-bottom:4px;display:block;">
+      图标透明度 <span class="mono" id="nodeStyleOpacityVal">45%</span>
+    </label>
+    <input type="range" id="nodeStyleOpacity" min="10" max="90" value="45" style="width:100%;" />
+  </div>
+
+  <div style="margin-bottom:12px;">
+    <label style="font-size:11px;margin-bottom:4px;display:block;">
+      图标大小 <span class="mono" id="nodeStyleSizeVal">1.00x</span>
+    </label>
+    <input type="range" id="nodeStyleSize" min="50" max="200" value="100" style="width:100%;" />
+  </div>
+
+  <div class="btnbar" style="margin-top:8px;">
+    <button id="btnNodeStyleApplyAll" class="sm good" style="font-size:10px;">应用到所有同类型</button>
+    <button id="btnNodeStyleReset" class="sm" style="font-size:10px;">重置默认</button>
+  </div>
+
+  <div
+    style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:10px;color:var(--ink-muted);">
+    💡 调整会自动保存，并应用于所有该类型节点
+  </div>
+</div>

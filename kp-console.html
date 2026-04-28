@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KP控制台 - DND图谱地图</title>
+  <link rel="stylesheet" href="css/kp-console.css">
+</head>
+
+<body>
+  <div class="console-header">
+    <h1>🎮 KP控制台</h1>
+    <div class="header-right">
+      <span id="mapName" class="map-name">未加载地图</span>
+      <span id="connectionStatus" class="status-badge status-disconnected">未连接</span>
+    </div>
+  </div>
+
+  <div id="connectionError" class="connection-error">
+    ⚠️ 无法连接到主窗口。请确保主窗口已打开并刷新此页面。
+  </div>
+
+  <div class="console-layout">
+    <!-- 主面板 -->
+    <div class="main-panel">
+      <!-- 统计 -->
+      <div class="section">
+        <div class="section-title">📊 地图概览</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="statTotal" class="stat-value">0</div>
+            <div class="stat-label">总节点</div>
+          </div>
+          <div class="stat-card success">
+            <div id="statDiscovered" class="stat-value">0</div>
+            <div class="stat-label">已发现</div>
+          </div>
+          <div class="stat-card warning">
+            <div id="statHidden" class="stat-value">0</div>
+            <div class="stat-label">未发现</div>
+          </div>
+          <div class="stat-card purple">
+            <div id="statNpc" class="stat-value">0</div>
+            <div class="stat-label">NPC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 玩家位置 -->
+      <div class="section">
+        <div class="section-title">📍 玩家位置</div>
+        <div class="player-position">
+          <div class="player-position-current">
+            <span class="location-icon">🎯</span>
+            <span id="playerPositionName" class="location-name">未设置</span>
+            <button id="btnClearPosition" class="node-action-btn">✕ 清除</button>
+          </div>
+          <div class="player-actions">
+            <button id="btnFocusPlayer" class="action-btn">🎯 聚焦</button>
+            <button id="btnRevealFromPlayer" class="action-btn success">👁️ 揭示周围</button>
+            <button id="btnMovePlayer" class="action-btn primary">🚶 移动到...</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 迷雾控制 -->
+      <div class="section">
+        <div class="section-title">
+          🌫️ 迷雾控制
+          <span class="badge" id="fogBadge">0 隐藏</span>
+        </div>
+
+        <!-- 搜索和过滤 -->
+        <div class="search-filter-bar">
+          <input type="text" id="nodeSearch" class="search-box" placeholder="🔍 搜索节点名称...">
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="hidden">未发现</button>
+            <button class="filter-btn" data-filter="discovered">已发现</button>
+            <button class="filter-btn" data-filter="all">全部</button>
+          </div>
+        </div>
+
+        <!-- 批量操作工具栏 -->
+        <div class="batch-toolbar" id="batchToolbar" style="display: none;">
+          <div class="batch-info">
+            <span>已选择</span>
+            <span class="batch-count" id="batchCount">0</span>
+            <span>个节点</span>
+          </div>
+          <button id="btnBatchReveal" class="action-btn success" style="padding: 10px 16px;">👁️ 批量揭示</button>
+          <button id="btnBatchHide" class="action-btn danger" style="padding: 10px 16px;">🙈 批量隐藏</button>
+          <button id="btnClearSelection" class="action-btn" style="padding: 10px 16px;">✕ 清除选择</button>
+        </div>
+
+        <div id="nodeList" class="node-list">
+          <div class="empty-message">加载中...</div>
+        </div>
+
+        <div class="quick-actions" style="margin-top: 16px;">
+          <button id="btnRevealAdjacent" class="action-btn success">👁️ 揭示相邻</button>
+          <button id="btnRevealAll" class="action-btn danger">👁️ 揭示全部</button>
+          <button id="btnHideAll" class="action-btn danger">🙈 隐藏全部</button>
+          <button id="btnRefresh" class="action-btn">🔄 刷新数据</button>
+        </div>
+      </div>
+
+      <!-- 事件日志 -->
+      <div class="section">
+        <div class="section-title">📜 操作日志</div>
+        <div id="eventLog" class="event-log">
+          <div class="empty-message">暂无操作记录</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 侧边面板 -->
+    <div class="side-panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dice">
+          <span class="tab-icon">🎲</span>
+          <span>骰子</span>
+        </button>
+        <button class="tab-btn" data-tab="npc">
+          <span class="tab-icon">👤</span>
+          <span>NPC</span>
+        </button>
+        <button class="tab-btn" data-tab="quest">
+          <span class="tab-icon">📋</span>
+          <span>任务</span>
+        </button>
+        <button class="tab-btn" data-tab="notes">
+          <span class="tab-icon">📝</span>
+          <span>笔记</span>
+        </button>
+      </div>
+
+      <!-- 骰子面板 -->
+      <div id="tabDice" class="tab-content active">
+        <div class="dice-panel">
+          <div class="dice-result">
+            <div id="diceResultValue" class="dice-result-value">--</div>
+            <div id="diceResultFormula" class="dice-result-formula">设置参数后点击投掷</div>
+          </div>
+
+          <!-- 骰子输入区 -->
+          <div class="dice-inputs">
+            <div class="dice-group">
+              <input type="number" id="diceCount" class="dice-input" value="1" min="1" max="100">
+              <label>D</label>
+              <input type="number" id="diceSides" class="dice-input" value="20" min="2" max="1000">
+            </div>
+            <div class="dice-group">
+              <label>修正:</label>
+              <input type="number" id="diceMod" class="dice-input" value="0">
+            </div>
+            <button id="btnDiceRoll" class="dice-roll-btn">🎲 投掷</button>
+          </div>
+
+          <!-- 快捷预设 -->
+          <div style="margin-bottom: 16px;">
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">快捷预设:
+            </div>
+            <div class="dice-presets">
+              <button class="dice-btn dice-preset-btn" data-sides="4">d4</button>
+              <button class="dice-btn dice-preset-btn" data-sides="6">d6</button>
+              <button class="dice-btn dice-preset-btn" data-sides="8">d8</button>
+              <button class="dice-btn dice-preset-btn" data-sides="10">d10</button>
+              <button class="dice-btn dice-preset-btn" data-sides="12">d12</button>
+              <button class="dice-btn dice-preset-btn" data-sides="20">d20</button>
+              <button class="dice-btn dice-preset-btn" data-sides="100">d100</button>
+              <button class="dice-btn" data-count="2" data-sides="6">2d6</button>
+              <button class="dice-btn" data-count="3" data-sides="6">3d6</button>
+              <button class="dice-btn" data-count="4" data-sides="6">4d6</button>
+            </div>
+          </div>
+
+          <!-- 工具按钮 -->
+          <div class="dice-tools">
+            <button id="btnDiceClear" class="dice-tool-btn">🗑️ 清空历史</button>
+            <button id="btnDiceReset" class="dice-tool-btn">↺ 重置参数</button>
+          </div>
+
+          <div class="section-title" style="margin-top: 16px; border: none; padding: 0;">📜 历史记录</div>
+          <div id="diceHistory" class="dice-history">
+            <div class="empty-message" style="padding: 20px;">暂无记录</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NPC面板 -->
+      <div id="tabNpc" class="tab-content">
+        <div style="padding: 16px;">
+          <input type="text" id="npcSearch" class="search-box" placeholder="🔍 搜索NPC名称或位置...">
+          <div id="npcList" class="npc-list">
+            <div class="empty-message">暂无NPC数据</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 任务面板 -->
+      <div id="tabQuest" class="tab-content">
+        <div style="padding: 16px;">
+          <div id="questList" class="quest-list">
+            <div class="empty-message">暂无任务数据</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 笔记面板 -->
+      <div id="tabNotes" class="tab-content">
+        <div class="notes-panel">
+          <textarea id="sessionNotes" class="notes-textarea"
+            placeholder="在这里记录本次session的笔记...&#10;&#10;例如：&#10;- 玩家选择了左边的路&#10;- 触发了陷阱，扣了10HP&#10;- 发现了隐藏的宝箱"></textarea>
+          <div class="notes-hint">💡 笔记会自动保存到浏览器本地</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 节点详情弹窗 -->
+  <div id="nodeDetailPanel" class="node-detail-panel">
+    <div class="node-detail-header">
+      <h2><span id="detailNodeIcon">📍</span> <span id="detailNodeName">节点名称</span></h2>
+      <button id="btnCloseDetail" class="close-btn">✕ 关闭</button>
+    </div>
+    <div class="node-detail-body">
+      <div class="detail-section">
+        <div class="detail-section-title">📋 基本信息</div>
+        <div class="detail-tags" id="detailTags"></div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">📖 表面描述</div>
+        <div class="detail-content" id="detailSummary">-</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">🔒 秘密信息（仅KP可见）</div>
+        <div class="detail-secret">
+          <div class="detail-content" id="detailSecrets">-</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">👥 相关NPC</div>
+        <div id="detailNpcs" class="detail-content">-</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-title">⚡ 快捷操作</div>
+        <div class="quick-actions">
+          <button id="btnDetailReveal" class="action-btn success">👁️ 揭示此节点</button>
+          <button id="btnDetailFocus" class="action-btn">🎯 视角聚焦</button>
+          <button id="btnDetailSetPlayer" class="action-btn primary">📍 设为玩家位置</button>
+          <button id="btnDetailRevealAdj" class="action-btn">🔗 揭示相邻</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/features/kp-console.js"></script>
+</body>
+
+</html>

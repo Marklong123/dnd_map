@@ -1,0 +1,143 @@
+/* ============================================= */
+/* === PL模式（玩家模式）样式 === */
+/* ============================================= */
+
+/* PL模式指示器 - 顶部横条 */
+body.pl-mode::before{
+  content: '🎭 玩家模式 - 仅查看';
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  background: linear-gradient(90deg, var(--forest) 0%, var(--forest-light) 50%, var(--forest) 100%);
+  color: #fff;
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* PL模式下调整主内容区域，为指示条留空间 */
+body.pl-mode .mapWrap{
+  margin-top: 24px;
+}
+
+/* PL模式下隐藏KP专属标签页 - 创作区全部隐藏 */
+body.pl-mode .tab-group:first-child{
+  display: none !important;
+}
+
+/* PL模式下隐藏设置标签 */
+body.pl-mode #tabTools{
+  display: none !important;
+}
+
+/* PL模式下隐藏节点编辑相关按钮 */
+body.pl-mode #btnNodeMiniGenBM,
+body.pl-mode #btnNodeMiniExpand,
+body.pl-mode #btnNodeMiniDelete,
+body.pl-mode #btnNodeMiniOpenQuest{
+  display: none !important;
+}
+
+/* PL模式下隐藏秘密信息区域 */
+body.pl-mode .secret-panel{
+  display: none !important;
+}
+
+/* PL模式下隐藏NPC和任务的详细信息（防剧透） */
+body.pl-mode #nodeMiniCharQuestWrap{
+  display: none !important;
+}
+
+/* PL模式下隐藏情报生成提示 */
+body.pl-mode #nodeMiniTip{
+  display: none !important;
+}
+
+/* PL模式下节点悬浮窗只保留查看地图按钮 */
+body.pl-mode #nodeMini .node-actions{
+  grid-template-columns: 1fr;
+}
+
+/* PL模式下隐藏节点ID */
+body.pl-mode .nodeMetaLine .pillSmall.mono{
+  display: none !important;
+}
+
+/* PL模式下文件面板简化 - 只保留导入 */
+body.pl-mode #panelFile details{
+  display: none !important;
+}
+body.pl-mode #panelFile #btnExport,
+body.pl-mode #panelFile #btnNew{
+  display: none !important;
+}
+body.pl-mode #panelFile .quick-actions{
+  justify-content: center;
+}
+body.pl-mode #panelFile .hint-box{
+  display: none !important;
+}
+
+/* PL模式下地图控制器保持可见 */
+body.pl-mode .flow-controls{
+  display: flex !important;
+}
+
+/* PL模式下小地图保持可见 */
+body.pl-mode .flow-minimap{
+  display: block !important;
+}
+
+/* PL模式下节点只读 - 禁止拖拽 */
+body.pl-mode .flow-node{
+  cursor: default !important;
+}
+body.pl-mode .flow-node:active{
+  cursor: default !important;
+}
+
+/* PL模式下隐藏handles（连接点） */
+body.pl-mode .flow-handle{
+  display: none !important;
+}
+
+/* PL模式下隐藏搜索栏 */
+body.pl-mode .topbar-search{
+  display: none !important;
+}
+
+/* PL模式下隐藏地图元数据 */
+body.pl-mode #mapMeta{
+  display: none !important;
+}
+
+/* PL模式下隐藏AI状态 */
+body.pl-mode #aiStatusBadge{
+  display: none !important;
+}
+
+/* PL模式下隐藏保存提示 */
+body.pl-mode #saveHint{
+  display: none !important;
+}
+
+/* PL模式下隐藏居中按钮旁边的分隔线 */
+body.pl-mode .topbar-right .topbar-divider:nth-of-type(2),
+body.pl-mode .topbar-right .topbar-divider:nth-of-type(3){
+  display: none !important;
+}
+
+/* PL模式下简化右侧工具栏 */
+body.pl-mode .icon-style-switcher{
+  display: none !important;
+}
+
+/* PL模式下隐藏控制台按钮 */
+body.pl-mode .kp-console-btn{
+  display: none !important;
+}

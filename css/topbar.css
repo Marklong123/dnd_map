@@ -1,0 +1,342 @@
+/* ============================================= */
+/* === 顶部导航栏 - 扁平化设计 === */
+/* ============================================= */
+
+.topBar{
+  display: flex;
+  align-items: center;
+  height: 48px;
+  background: var(--parchment-dark);
+  border-bottom: 2px solid var(--border);
+  padding: 0 8px;
+  gap: 4px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 100;
+}
+
+/* 标签分组 */
+.tab-group{
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 4px;
+  gap: 2px;
+}
+.tab-group:not(:last-of-type){
+  border-right: 1px solid var(--divider);
+  margin-right: 4px;
+  padding-right: 8px;
+}
+
+/* 标签按钮 - 扁平极简 */
+.tabBtn{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 12px;
+  min-width: 56px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+.tabBtn:hover{
+  background: var(--divider);
+  color: var(--ink);
+}
+.tabBtn.active{
+  background: var(--parchment);
+  color: var(--gold-dark);
+  box-shadow: var(--shadow-sm);
+}
+.tabBtn.active::after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 1px;
+}
+.tabBtn .tab-icon{
+  font-size: 16px;
+  line-height: 1;
+}
+.tabBtn .tab-label{
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 顶部右侧工具区 */
+.topbar-right{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 0 8px;
+}
+
+/* 搜索框 - 扁平 */
+.topbar-search{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+  transition: border-color var(--transition-fast);
+}
+.topbar-search:focus-within{
+  border-color: var(--gold);
+}
+.topbar-search input{
+  width: 120px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ink);
+  outline: none;
+}
+.topbar-search input::placeholder{
+  color: var(--ink-muted);
+}
+.topbar-search button{
+  padding: 2px 6px;
+  min-width: auto;
+  font-size: 12px;
+}
+
+/* 顶部分隔线 */
+.topbar-divider{
+  width: 1px;
+  height: 24px;
+  background: var(--divider);
+}
+
+/* 顶部开关 */
+.topbar-toggle{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.topbar-toggle:hover{
+  background: var(--divider);
+  color: var(--ink);
+}
+.topbar-toggle input{display: none}
+.topbar-toggle input:checked ~ span{
+  color: var(--gold-dark);
+}
+.topbar-toggle .toggle-icon{
+  font-size: 14px;
+}
+/* 紧凑模式开关 */
+.topbar-toggle.compact{
+  padding: 4px 8px;
+  gap: 0;
+}
+.topbar-toggle.compact span:not(.toggle-icon){
+  display: none;
+}
+
+/* 图标风格切换器 */
+.icon-style-switcher{
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2px;
+}
+.icon-style-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  opacity: 0.5;
+}
+.icon-style-btn:hover{
+  background: var(--divider);
+  opacity: 0.8;
+}
+.icon-style-btn.active{
+  background: var(--gold);
+  opacity: 1;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* 保存徽章 */
+.save-badge{
+  background: #d4e8d4;
+  color: #2a5a2a;
+  padding: 3px 6px;
+}
+
+/* 状态徽章 */
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.badge.mono{
+  font-family: var(--font-mono);
+}
+
+/* AI状态徽章 */
+.ai-status-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  transition: all var(--transition-normal);
+}
+.ai-status-dot{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+.ai-status-badge.idle .ai-status-dot{ background: var(--ink-muted); }
+.ai-status-badge.busy{
+  border-color: var(--warning);
+  color: var(--warning);
+}
+.ai-status-badge.busy .ai-status-dot{
+  background: var(--warning);
+  animation: pulse 1s ease-in-out infinite;
+}
+.ai-status-badge.online{
+  border-color: var(--success);
+  color: var(--success);
+}
+.ai-status-badge.online .ai-status-dot{ background: var(--success); }
+.ai-status-badge.error{
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.ai-status-badge.error .ai-status-dot{ background: var(--danger); }
+@keyframes pulse{
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* KP/PL 角色切换器 */
+.role-switcher{
+  display: flex;
+  align-items: center;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+.role-btn{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.role-btn:hover{
+  background: var(--divider);
+  color: var(--ink);
+}
+.role-btn.active{
+  color: #fff;
+}
+.role-btn.active[data-role="kp"]{
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-light) 100%);
+}
+.role-btn.active[data-role="pl"]{
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+}
+.role-btn .role-icon{
+  font-size: 14px;
+}
+.role-btn .role-label{
+  font-size: 10px;
+}
+
+/* KP控制台按钮 */
+.kp-console-btn{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #e94560 0%, #c73a54 100%);
+  border: 1px solid #b8304a;
+  border-radius: var(--radius-md);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.kp-console-btn:hover{
+  background: linear-gradient(135deg, #f05070 0%, #d84060 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(233,69,96,0.3);
+}
+.kp-console-btn:active{
+  transform: translateY(0);
+}
+.kp-console-btn .console-icon{
+  font-size: 14px;
+}
+.kp-console-btn .console-label{
+  font-size: 11px;
+}

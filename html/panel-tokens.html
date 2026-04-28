@@ -1,0 +1,200 @@
+<!-- Token 估算面板 -->
+<div class="dropPanel wide" id="panelTokens" style="width:480px;">
+  <div class="section">
+    <div class="chip">📊 Token 消耗预估</div>
+    <p class="hint" style="margin-bottom:12px;">实时估算各生成步骤的 Token 消耗和成本（基于 GPT-4o-mini 定价）</p>
+    
+    <!-- 当前地图状态 -->
+    <div class="token-status-bar" style="display:flex;gap:12px;margin-bottom:16px;padding:8px 12px;background:var(--bg-input);border-radius:6px;">
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:18px;font-weight:bold;color:var(--accent);" id="tokenStatusNodes">0</div>
+        <div style="font-size:11px;opacity:0.7;">节点</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:18px;font-weight:bold;color:var(--accent);" id="tokenStatusQuests">0</div>
+        <div style="font-size:11px;opacity:0.7;">任务链</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:18px;font-weight:bold;color:var(--accent);" id="tokenStatusNPCs">0</div>
+        <div style="font-size:11px;opacity:0.7;">NPC</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:18px;font-weight:bold;color:var(--accent);" id="tokenStatusIntel">0%</div>
+        <div style="font-size:11px;opacity:0.7;">情报</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:18px;font-weight:bold;color:var(--accent);" id="tokenStatusBM">0%</div>
+        <div style="font-size:11px;opacity:0.7;">战斗图</div>
+      </div>
+    </div>
+    
+    <!-- 地图生成估算 -->
+    <div class="token-section" style="margin-bottom:16px;">
+      <div class="token-section-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-weight:bold;color:var(--accent);">🗺️ 地图生成</span>
+        <span class="badge" id="tokenMapMode">任务优先</span>
+      </div>
+      
+      <!-- 步骤1 -->
+      <div class="token-step-card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #4CAF50;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">步骤 1 <span style="font-weight:normal;opacity:0.7;font-size:11px;">（1次调用）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenMapStep1Desc">生成任务线结构</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenMapStep1Cost">$0.001</div>
+        </div>
+        <div style="display:flex;gap:16px;font-size:11px;color:var(--ink-muted);">
+          <span>输入: <strong style="color:#4CAF50;" id="tokenMapStep1Input">~1.5k</strong></span>
+          <span>输出: <strong style="color:#4CAF50;" id="tokenMapStep1Output">~2.0k</strong></span>
+        </div>
+      </div>
+      
+      <!-- 步骤2 -->
+      <div class="token-step-card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #2196F3;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">步骤 2 <span style="font-weight:normal;opacity:0.7;font-size:11px;">（1次调用）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenMapStep2Desc">生成地图节点</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenMapStep2Cost">$0.002</div>
+        </div>
+        <div style="display:flex;gap:16px;font-size:11px;color:var(--ink-muted);">
+          <span>输入: <strong style="color:#2196F3;" id="tokenMapStep2Input">~2.0k</strong></span>
+          <span>输出: <strong style="color:#2196F3;" id="tokenMapStep2Output">~2.2k</strong></span>
+        </div>
+      </div>
+      
+      <!-- 步骤3（仅地图优先模式） -->
+      <div class="token-step-card" id="tokenMapStep3Card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #9C27B0;display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">步骤 3 <span style="font-weight:normal;opacity:0.7;font-size:11px;">（本地）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenMapStep3Desc">应用任务线</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenMapStep3Cost">无成本</div>
+        </div>
+      </div>
+      
+      <!-- 地图生成小计 -->
+      <div style="display:flex;justify-content:space-between;padding:6px 12px;background:rgba(76,175,80,0.1);border-radius:4px;font-size:11px;">
+        <span>总输入: <strong id="tokenMapInputTotal">~3.5k</strong></span>
+        <span>总输出: <strong id="tokenMapOutputTotal">~4.2k</strong></span>
+        <span style="opacity:0.7;" id="tokenMapSubtotal">$0.003</span>
+      </div>
+    </div>
+    
+    <!-- 战役内容生成估算 -->
+    <div class="token-section" style="margin-bottom:16px;">
+      <div class="token-section-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-weight:bold;color:var(--accent);">📜 战役内容生成</span>
+        <span class="badge" id="tokenCampaignCalls">~12次调用</span>
+      </div>
+      
+      <!-- 任务链 -->
+      <div class="token-step-card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #FF9800;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">📋 详细任务链 <span style="font-weight:normal;opacity:0.7;font-size:11px;" id="tokenCampaignQuestCalls">（×5次）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenCampaignQuestDesc">~5 条任务链</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenCampaignQuestCost">$0.002</div>
+        </div>
+        <div style="font-size:10px;margin-bottom:4px;padding:4px 8px;background:rgba(255,152,0,0.1);border-radius:3px;color:#FF9800;">
+          <strong>单次调用：</strong>输入 <span id="tokenCampaignQuestInputPer">~500</span> / 输出 <span id="tokenCampaignQuestOutputPer">~400</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:11px;color:var(--ink-muted);">
+          <span>总输入: <strong style="color:#FF9800;" id="tokenCampaignQuestInput">~2.5k</strong></span>
+          <span>总输出: <strong style="color:#FF9800;" id="tokenCampaignQuestOutput">~2.0k</strong></span>
+        </div>
+      </div>
+      
+      <!-- NPC -->
+      <div class="token-step-card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #E91E63;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">👥 NPC 生成 <span style="font-weight:normal;opacity:0.7;font-size:11px;" id="tokenCampaignNPCCalls">（×1次）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenCampaignNPCDesc">~8 个NPC</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenCampaignNPCCost">$0.002</div>
+        </div>
+        <div style="font-size:10px;margin-bottom:4px;padding:4px 8px;background:rgba(233,30,99,0.1);border-radius:3px;color:#E91E63;">
+          <strong>单次调用：</strong>输入 <span id="tokenCampaignNPCInputPer">~500</span> / 输出 <span id="tokenCampaignNPCOutputPer">~2.5k</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:11px;color:var(--ink-muted);">
+          <span>总输入: <strong style="color:#E91E63;" id="tokenCampaignNPCInput">~1.5k</strong></span>
+          <span>总输出: <strong style="color:#E91E63;" id="tokenCampaignNPCOutput">~2.5k</strong></span>
+        </div>
+      </div>
+      
+      <!-- 情报 -->
+      <div class="token-step-card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #00BCD4;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">🔍 节点情报 <span style="font-weight:normal;opacity:0.7;font-size:11px;" id="tokenCampaignIntelCalls">（×10次）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenCampaignIntelDesc">10 个节点待生成</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenCampaignIntelCost">$0.005</div>
+        </div>
+        <div style="font-size:10px;margin-bottom:4px;padding:4px 8px;background:rgba(0,188,212,0.1);border-radius:3px;color:#00BCD4;">
+          <strong>单次调用：</strong>输入 <span id="tokenCampaignIntelInputPer">~800</span> / 输出 <span id="tokenCampaignIntelOutputPer">~400</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:11px;color:var(--ink-muted);">
+          <span>总输入: <strong style="color:#00BCD4;" id="tokenCampaignIntelInput">~8k</strong></span>
+          <span>总输出: <strong style="color:#00BCD4;" id="tokenCampaignIntelOutput">~4k</strong></span>
+        </div>
+      </div>
+      
+      <!-- 战斗地图 -->
+      <div class="token-step-card" style="background:var(--bg-input);border-radius:6px;padding:10px 12px;margin-bottom:8px;border-left:3px solid #8BC34A;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div>
+            <div style="font-weight:bold;font-size:12px;">⚔️ 战斗地图 <span style="font-weight:normal;opacity:0.7;font-size:11px;" id="tokenCampaignBMCalls">（×10次）</span></div>
+            <div style="font-size:11px;opacity:0.7;" id="tokenCampaignBMDesc">10 个节点待生成</div>
+          </div>
+          <div style="font-size:10px;opacity:0.6;" id="tokenCampaignBMCost">$0.008</div>
+        </div>
+        <div style="font-size:10px;margin-bottom:4px;padding:4px 8px;background:rgba(139,195,74,0.1);border-radius:3px;color:#8BC34A;">
+          <strong>单次调用：</strong>输入 <span id="tokenCampaignBMInputPer">~1.2k</span> / 输出 <span id="tokenCampaignBMOutputPer">~600</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:11px;color:var(--ink-muted);">
+          <span>总输入: <strong style="color:#8BC34A;" id="tokenCampaignBMInput">~12k</strong></span>
+          <span>总输出: <strong style="color:#8BC34A;" id="tokenCampaignBMOutput">~6k</strong></span>
+        </div>
+      </div>
+      
+      <!-- 战役内容小计 -->
+      <div style="display:flex;justify-content:space-between;padding:6px 12px;background:rgba(255,152,0,0.1);border-radius:4px;font-size:11px;">
+        <span>总输入: <strong id="tokenCampaignInputTotal">~24k</strong></span>
+        <span>总输出: <strong id="tokenCampaignOutputTotal">~14.5k</strong></span>
+        <span style="opacity:0.7;" id="tokenCampaignSubtotal">$0.017</span>
+      </div>
+    </div>
+    
+    <!-- 总计 -->
+    <div class="token-total" style="background:linear-gradient(135deg, rgba(156,39,176,0.15), rgba(33,150,243,0.15));border-radius:8px;padding:12px 16px;margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:14px;font-weight:bold;">📊 完整生成预估</div>
+          <div style="font-size:11px;opacity:0.7;">地图 + 任务链 + NPC + 情报 + 战斗地图</div>
+        </div>
+        <div style="font-size:12px;color:#4CAF50;font-weight:bold;" id="tokenGrandCost">≈ $0.020</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:32px;font-size:13px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+        <div style="text-align:center;">
+          <div style="font-size:20px;font-weight:bold;color:#2196F3;" id="tokenGrandInput">~28k</div>
+          <div style="font-size:10px;opacity:0.7;">总输入</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:20px;font-weight:bold;color:#FF9800;" id="tokenGrandOutput">~18k</div>
+          <div style="font-size:10px;opacity:0.7;">总输出</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 说明 -->
+    <p class="hint" style="margin-top:12px;font-size:10px;">
+      💡 估算基于 GPT-4o-mini 定价：输入 $0.15/1M，输出 $0.60/1M。实际消耗可能因模型和内容复杂度而异。
+    </p>
+  </div>
+</div>
