@@ -406,12 +406,18 @@ const UIHandlers = (() => {
     $('testNodeAI')?.addEventListener("click", AIService.testNodeConnection);
 
     $('btnResetAI')?.addEventListener("click", () => {
-      $('baseUrl').value = "http://localhost:11434/v1";
+      $('baseUrl').value = "/v1";
       $('apiKey').value = "";
-      $('model').value = "gpt-4o-mini";
-      $('temp').value = "0.7";
-      $('maxTokens').value = "1200";
-      $('timeoutSec').value = "60";
+      $('model').value = "gemini-3-flash-preview";
+      $('temp').value = "0.2";
+      $('maxTokens').value = "12000";
+      $('timeoutSec').value = "600";
+      if ($('baseUrlNode')) $('baseUrlNode').value = "";
+      if ($('apiKeyNode')) $('apiKeyNode').value = "";
+      if ($('modelNode')) $('modelNode').value = "";
+      if ($('rpmMain')) $('rpmMain').value = "50";
+      if ($('rpmNode')) $('rpmNode').value = "50";
+      if ($('concurrencyLimit')) $('concurrencyLimit').value = "50";
       MapData.saveAll();
       AIService.checkAIConfigured();
     });

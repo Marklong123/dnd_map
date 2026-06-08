@@ -406,7 +406,7 @@ const AIService = (() => {
     const headers = { "Content-Type":"application/json" };
     const apiKeyNode = $('apiKeyNode');
     const apiKey = $('apiKey');
-    const key = (cfgName==="node") ? (apiKeyNode?.value || apiKey?.value) : apiKey?.value;
+    const key = ((cfgName==="node") ? (apiKeyNode?.value || apiKey?.value) : apiKey?.value || "").trim();
     if (key) headers["Authorization"] = "Bearer " + key;
     
     const requestTime = new Date().toLocaleTimeString();
@@ -527,7 +527,7 @@ const AIService = (() => {
       const headers = { "Content-Type": "application/json" };
       const apiKeyNode = $('apiKeyNode');
       const apiKey = $('apiKey');
-      const key = isNode ? (apiKeyNode?.value || apiKey?.value) : apiKey?.value;
+      const key = (isNode ? (apiKeyNode?.value || apiKey?.value) : apiKey?.value || "").trim();
       if (key) headers["Authorization"] = "Bearer " + key;
       
       const res = await fetch(base + "/models", { headers });

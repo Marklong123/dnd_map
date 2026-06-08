@@ -11,10 +11,12 @@ const clampNum = (v, fb) => {
   return Number.isFinite(n) ? n : fb; 
 };
 
-// 确保URL以/v1结尾
-const ensureV1 = (baseUrl) => { 
-  const u = String(baseUrl||"").trim().replace(/\/+$/,""); 
-  return u ? (u.endsWith("/v1") ? u : u+"/v1") : ""; 
+// 确保URL指向 OpenAI 兼容接口根路径
+const ensureV1 = (baseUrl) => {
+  const u = String(baseUrl||"").trim().replace(/\/+$/,"");
+  if (!u) return "";
+  if (/\/v\d+(?:beta)?\/openai$/i.test(u)) return u;
+  return u.endsWith("/v1") ? u : u+"/v1";
 };
 
 // 生成slug ID
